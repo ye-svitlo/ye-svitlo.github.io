@@ -55,13 +55,30 @@ header .demo{margin-right:48px}#ny{display:none;text-align:center;padding-top:8p
 <header><button id="themebtn" aria-label="Темна або світла тема" title="Темна або світла тема"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg></button><button id="flake" aria-label="Новорічна тема" title="Новорічна тема"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path id="arm" d="M0 0V-10M0-6l-3-3M0-6l3-3"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg></button><span class="demo">Чернетка: повідомлення додані вручну</span><h1><img id="gerb" src="gerb.svg" alt="Герб Херсона" width="42" height="50">Є світло?</h1><p>Херсон. За графіком і повідомленнями МВА, аварії тут не враховані.</p><div id="time"></div><button class="act" id="bigfont" aria-pressed="false"><b aria-hidden="true">А+</b> Великий шрифт</button> <button class="act" id="simple" aria-pressed="false">Простий режим</button></header>
 <div id="stale" class="note" role="status" hidden></div>
 <div id="mine" style="scroll-margin-top:60px"><div class="label"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Ваша черга</div><div class="queues" id="queues"><div id="pill"></div></div></div>
+<section class="card" id="adresa"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Не знаєте свою чергу? Напишіть адресу</h2><input id="street" placeholder="Вулиця і номер, напр. Бериславське 6А" aria-label="Назва вулиці"><div id="hits"></div></section>
 <section class="card status" id="status" aria-live="polite"><svg class="bulb" viewBox="0 0 48 64" aria-hidden="true"><use href="#bulb"/></svg><div id="stext"><div class="big" id="big"></div><div class="sub" id="sub"></div><div class="sub" id="left"></div><div class="actions"><button class="act" id="share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Поділитися</button><button class="act" id="print">Надрукувати графік</button></div></div></section>
 <div id="charge" class="note" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-bat"/></svg><span></span></div>
+<section class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Графік на день</h2><div class="days2"><button class="act" id="d0" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Сьогодні</button><button class="act" id="d1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Завтра</button></div><div class="bar" id="bar"><span id="now"></span></div><div class="hours" id="hours"></div><div class="legend"><span><b></b>світло за графіком</span><span><b class="maybe"></b>можливе відключення</span><span><b class="no"></b>є повідомлення</span></div></section>
+<section class="card" id="all"><h2><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Усі черги зараз</h2><div id="table"></div><div class="src">«Є світло до» означає можливе вимкнення за графіком, якщо повідомлення ще не було.</div></section>
+<section class="card" id="karta"><h2><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Карта</h2><div id="map"></div><button class="act" id="locate">Де я на карті</button><div id="mapnote">Завантаження</div><div class="legend"><span><b></b>світло є</span><span><b class="wait"></b>можливе відключення</span><span><b class="off"></b>світла немає</span><span><b class="both"></b>кілька черг</span><span><b class="none"></b>черга невідома</span></div></section>
+<section class="card" id="news"><h2><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Повідомлення</h2><div id="feed"></div></section>
 <section class="card" id="app"><button id="appclose" aria-label="Сховати">✕</button>
 <h2>Набридло дивитися на сайті? Встановіть додаток</h2><p>Для Android є окрема програма зі сповіщеннями та віджетом. Для iPhone програми немає, є тільки сайт.</p>
 <details><summary><span><svg class="ph" viewBox="0 0 24 36" aria-hidden="true"><rect x="3" y="2" width="18" height="32" rx="4"/><path d="M9 5h6"/></svg>iPhone</span></summary><ol><li>Окремої програми для iPhone немає. Відкрийте цей сайт у <b>Safari</b>.</li><li>Натисніть <b>«Поділитися»</b>: квадрат зі стрілкою вгору.</li><li>Оберіть <b>«На Початковий екран»</b>.</li><li>Натисніть <b>«Додати»</b>.</li></ol></details>
-<details><summary><span><svg class="ph" viewBox="0 0 24 36" aria-hidden="true"><rect x="3" y="2" width="18" height="32" rx="4"/><circle cx="12" cy="6" r=".8"/><path d="M9 30h6"/></svg>Android</span></summary><a class="tel" href="svitlo.apk" download>Завантажити програму (APK)</a><ol><li>Натисніть кнопку і дочекайтесь завантаження.</li><li>Відкрийте файл <b>svitlo.apk</b>.</li><li>Якщо телефон попередить про невідоме джерело, дозвольте встановлення для браузера.</li><li>Натисніть <b>«Встановити»</b> і дозвольте сповіщення.</li></ol><p>Android 7 і новіші.</p></details></section>
+<details><summary><span><svg class="ph" viewBox="0 0 24 36" aria-hidden="true"><rect x="3" y="2" width="18" height="32" rx="4"/><circle cx="12" cy="6" r=".8"/><path d="M9 30h6"/></svg>Android</span></summary><a class="apk" href="svitlo.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M5 20h14"/></svg>Встановити додаток</a><ol><li>Натисніть кнопку вище і дочекайтесь завантаження.</li><li>Відкрийте файл <b>svitlo.apk</b>.</li><li>Якщо телефон попередить про невідоме джерело, дозвольте встановлення для браузера.</li><li>Натисніть <b>«Встановити»</b> і дозвольте сповіщення.</li></ol><p>Android 7 і новіші.</p></details></section>
 <section class="card" id="ny"><svg id="garland" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><h2 id="wish"></h2><p>Нехай у кожній черзі буде світло, а в кожному домі тепло й спокій.</p></section>
+<section class="card about"><canvas id="city" role="img" aria-label="Шість будинків, по одному на чергу. У кого є світло, у того горять вікна."></canvas><div class="hint">Покрутіть пальцем або мишею. Натисніть на будинок, щоб обрати чергу.</div>
+<div class="joke"><img class="plain" src="meme.jpg" alt="Жартівливе фото: чоловік із намальованими вусами в кепці «Херсонобленерго» на тлі лампочки" decoding="async"><p>Сайт показує, чи має зараз бути світло в кожній черзі Херсона і коли наступне відключення.</p>
+<ul><li>графік: «Графік екстрених відключень Херсонського енерговузла»;</li><li>повідомлення: Telegram-канал МВА <a href="https://t.me/yaroslavshanko">@yaroslavshanko</a>;</li><li>карта: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, погода: <a href="https://open-meteo.com/">Open-Meteo</a>.</li></ul>
+<p>Це не офіційний сайт. Аварії та обстріли він не бачить, тому світла може не бути навіть тоді, коли за графіком воно є.</p></div></section>
+<div class="pic left"><img src="candle.jpg" alt="Свічка в долонях" loading="lazy" decoding="async"><h3>Обережно зі свічками</h3><p>Не залишайте свічку без нагляду і тримайте подалі від штор. Ліхтарик безпечніший.</p></div>
+<section class="card" id="phones"><h2><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>Гарячі лінії</h2><div class="label">Екстрені служби</div><a class="num" href="tel:112"><span>Єдиний номер</span><b>112</b></a><a class="num" href="tel:101"><span>Пожежна, рятувальники</span><b>101</b></a><a class="num" href="tel:102"><span>Поліція</span><b>102</b></a><a class="num" href="tel:103"><span>Швидка допомога</span><b>103</b></a><a class="num" href="tel:104"><span>Газова служба</span><b>104</b></a><div class="label sep">Херсонобленерго</div><a class="num" href="tel:0800500629"><span>Кол-центр</span><b>0800 500 629</b></a><a class="num" href="tel:+380552480620"><span>Кол-центр, Херсон</span><b>0552 48 06 20</b></a><p class="joke2">Дзвонити марно, але номери залишимо.</p><div class="src">Номери обленерго: <a href="https://ksoe.com.ua/consumers/callcenter/">ksoe.com.ua</a></div></section>
+<div class="pic right"><img src="bulb.jpg" alt="Лампочка, що світиться" loading="lazy" decoding="async"><h3>Світло увімкнули?</h3><p>Не вмикайте все одразу. Спершу зарядка, потім бойлер і пралка по черзі.</p></div>
+<section class="card" id="help"><details><summary><h2><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>Пункти незламності</h2></summary><p>З міркувань безпеки їх не показують на карті в «Дії». Де найближчий пункт, скажуть телефоном:</p>
+<a class="tel" href="tel:0800101102"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>0800 101 102</a><a class="tel" href="tel:0800330951"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>0800 330 951</a>
+<p>За цими ж номерами повідомляють, якщо пункт зачинений.</p><div class="src">За даними МВА, <a href="https://vgoru.org/novini/u-xersoni-praciuje-26-punktiv-nezlamnosti-kontakti">«Вгору», квітень 2026</a></div></details></section>
+<div class="pic left"><img class="photo" src="gen.jpg" alt="Бензиновий генератор" loading="lazy" decoding="async"><h3>Генератор тільки надворі</h3><p>Ні в кімнаті, ні в коридорі, ні на балконі: чадний газ не має запаху.</p></div>
+<section class="card" id="pogoda"><details><summary><h2><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Погода в Херсоні</h2></summary><div id="weather">Завантаження</div><div class="src">Дані: <a href="https://open-meteo.com/">Open-Meteo</a></div></details></section>
 <style>html{scroll-behavior:smooth}section[id]{scroll-margin-top:60px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;display:flex;gap:4px;overflow-x:auto;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
 nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:14px;padding:6px 12px;border-radius:8px;white-space:nowrap}nav a:hover{background:var(--tint)}
@@ -73,16 +90,11 @@ nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:14px;padd
 .joke p,.joke ul{position:relative;text-shadow:0 0 6px #262624,0 0 6px #262624;font-size:14px}.about .joke a{color:#a9c8ec}
 .joke small{position:absolute;right:10px;bottom:6px;color:#a9a79e;font-size:11px}
 @media (max-width:420px){.joke{padding-right:30%}}.about ul{margin:8px 0;padding-left:20px}.about a{color:var(--accent)}</style>
-<nav><a href="#mine"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Моя</span></a><a href="#all"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Черги</span></a><a href="#karta"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>Карта</span></a><a href="#adresa"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Адреса</span></a><a href="#phones"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg><span>Телефони</span></a><a href="#news"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg><span>Новини</span></a><a href="#pogoda"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Погода</span></a></nav>
-<section class="card about"><canvas id="city" role="img" aria-label="Шість будинків, по одному на чергу. У кого є світло, у того горять вікна."></canvas><div class="hint">Покрутіть пальцем або мишею. Натисніть на будинок, щоб обрати чергу.</div>
-<div class="joke"><img class="plain" src="meme.jpg" alt="Жартівливе фото: чоловік із намальованими вусами в кепці «Херсонобленерго» на тлі лампочки" decoding="async"><p>Сайт показує, чи має зараз бути світло в кожній черзі Херсона і коли наступне відключення.</p>
-<ul><li>графік: «Графік екстрених відключень Херсонського енерговузла»;</li><li>повідомлення: Telegram-канал МВА <a href="https://t.me/yaroslavshanko">@yaroslavshanko</a>;</li><li>карта: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, погода: <a href="https://open-meteo.com/">Open-Meteo</a>.</li></ul>
-<p>Це не офіційний сайт. Аварії та обстріли він не бачить, тому світла може не бути навіть тоді, коли за графіком воно є.</p></div></section>
+<nav><a href="#mine"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Моя</span></a><a href="#adresa"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Адреса</span></a><a href="#all"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Черги</span></a><a href="#karta"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>Карта</span></a><a href="#news"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg><span>Новини</span></a><a href="#phones"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg><span>Телефони</span></a><a href="#pogoda"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Погода</span></a></nav>
 <style>.row{display:grid;grid-template-columns:24px 5.5em 1fr;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:10px 4px;cursor:pointer;transition:background .25s}
 .row:hover,.row[aria-pressed=true]{background:var(--tint)}
 .row i{font-style:normal}.row b{font-weight:600}.row span{color:var(--mute)}.row strong{display:block;color:var(--text);font-weight:500}
 .row.on strong{color:var(--accent)}</style>
-<section class="card" id="all"><h2><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Усі черги зараз</h2><div id="table"></div><div class="src">«Є світло до» означає можливе вимкнення за графіком, якщо повідомлення ще не було.</div></section>
 
 <style>.status{display:flex;gap:18px;align-items:center}
 .big{font-size:26px;line-height:1.25}.sub{color:var(--mute);font-variant-numeric:tabular-nums}
@@ -99,15 +111,14 @@ nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:14px;padd
 .legend{flex-wrap:wrap;display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}
 .legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--accent)}
 .legend b.no{background:var(--soft);border:1px solid var(--line)}</style>
-<section class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Графік на день</h2><div class="days2"><button class="act" id="d0" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Сьогодні</button><button class="act" id="d1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Завтра</button></div><div class="bar" id="bar"><span id="now"></span></div><div class="hours" id="hours"></div><div class="legend"><span><b></b>світло за графіком</span><span><b class="maybe"></b>можливе відключення</span><span><b class="no"></b>є повідомлення</span></div></section>
 
 <style>.msg{border-top:1px solid var(--line);padding:12px 0}.msg:last-child{padding-bottom:0}
 .msg p{white-space:pre-line;overflow-wrap:anywhere}.msg a{color:var(--accent)}
 .msg time{font-size:12px;color:var(--mute);display:block}</style>
 <style>#street{width:100%;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
 #street:focus{outline:2px solid var(--accent)}
-.hit{display:flex;gap:12px;align-items:start;border-top:1px solid var(--line);padding:10px 0;animation:up .3s ease}
-.hit:first-child{margin-top:12px}.hit div{flex:1;min-width:0;overflow-wrap:anywhere;max-height:7.5em;overflow:auto}
+.hit{flex-wrap:wrap;display:flex;gap:12px;align-items:start;border-top:1px solid var(--line);padding:10px 0;animation:up .3s ease}
+.hit:first-child{margin-top:12px}.hit div{flex:1 1 100%;font-size:17px;font-weight:600;min-width:0;overflow-wrap:anywhere;max-height:7.5em;overflow:auto}
 .hit button{flex:none;font:inherit;font-size:13px;font-weight:600;border:0;border-radius:8px;padding:6px 10px;background:var(--tint);color:var(--accent);cursor:pointer}</style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>#map{height:420px;border-radius:12px;background:var(--soft);z-index:0;margin-bottom:10px}
@@ -116,18 +127,8 @@ nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:14px;padd
 .dname span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 13px Inter,sans-serif;color:#faf9f5;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}
 .act{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer;margin:0 6px 10px 0}.act[aria-pressed=true]{background:var(--tint);color:var(--accent)}
 #mapnote{font-size:13px;color:var(--mute)}.legend b.both{background:#8b6bb0}.legend b.off{background:#0d0d0c;border:1px solid #8a877f}.legend b.wait{background:#c29a3a}.legend b.none{background:#3c3a35}</style>
-<div class="pic left"><img src="candle.jpg" alt="Свічка в долонях" loading="lazy" decoding="async"><h3>Обережно зі свічками</h3><p>Не залишайте її без нагляду і тримайте подалі від штор. Ліхтарик безпечніший.</p></div>
-<section class="card" id="karta"><h2><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Карта</h2><div id="map"></div><button class="act" id="locate">Де я на карті</button><div id="mapnote">Завантаження</div><div class="legend"><span><b></b>світло є</span><span><b class="wait"></b>можливе відключення</span><span><b class="off"></b>світла немає</span><span><b class="both"></b>кілька черг</span><span><b class="none"></b>черга невідома</span></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 
-<section class="card" id="adresa"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Знайти чергу за адресою</h2><input id="street" placeholder="Вулиця і номер, напр. Ушакова 46" aria-label="Назва вулиці"><div id="hits"></div></section>
-<div class="pic right"><img src="bulb.jpg" alt="Лампочка, що світиться" loading="lazy" decoding="async"><h3>Світло увімкнули?</h3><p>Не вмикайте все одразу. Спершу зарядка, потім бойлер і пралка по черзі.</p></div>
-<section class="card" id="phones"><h2><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>Гарячі лінії</h2><div class="label">Екстрені служби</div><a class="num" href="tel:112"><span>Єдиний номер</span><b>112</b></a><a class="num" href="tel:101"><span>Пожежна, рятувальники</span><b>101</b></a><a class="num" href="tel:102"><span>Поліція</span><b>102</b></a><a class="num" href="tel:103"><span>Швидка допомога</span><b>103</b></a><a class="num" href="tel:104"><span>Газова служба</span><b>104</b></a><div class="label sep">Херсонобленерго</div><a class="num" href="tel:0800500629"><span>Кол-центр</span><b>0800 500 629</b></a><a class="num" href="tel:+380552480620"><span>Кол-центр, Херсон</span><b>0552 48 06 20</b></a><p class="joke2">Дзвонити марно, але номери залишимо.</p><div class="src">Номери обленерго: <a href="https://ksoe.com.ua/consumers/callcenter/">ksoe.com.ua</a></div></section>
-<section class="card" id="help"><details><summary><h2><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>Пункти незламності</h2></summary><p>З міркувань безпеки їх не показують на карті в «Дії». Де найближчий пункт, скажуть телефоном:</p>
-<a class="tel" href="tel:0800101102"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>0800 101 102</a><a class="tel" href="tel:0800330951"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>0800 330 951</a>
-<p>За цими ж номерами повідомляють, якщо пункт зачинений.</p><div class="src">За даними МВА, <a href="https://vgoru.org/novini/u-xersoni-praciuje-26-punktiv-nezlamnosti-kontakti">«Вгору», квітень 2026</a></div></details></section>
-<div class="pic left"><img class="photo" src="gen.jpg" alt="Бензиновий генератор" loading="lazy" decoding="async"><h3>Генератор тільки надворі</h3><p>Ні в кімнаті, ні в коридорі, ні на балконі: чадний газ не має запаху.</p></div>
-<section class="card" id="news"><h2><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Повідомлення</h2><div id="feed"></div></section>
 <style>.now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.now b{font:500 40px/1.1 "Source Serif 4",Georgia,serif}
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);margin-top:14px}
 .wd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px 2px;font-variant-numeric:tabular-nums;text-align:center}
@@ -137,7 +138,6 @@ nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:14px;padd
 .wx .cloud{fill:var(--soft);stroke:var(--mute)}.wx .rain{stroke:var(--accent);animation:fall 1.3s linear infinite}
 .wx .snow{stroke:var(--accent);stroke-width:4;animation:fall 2.6s linear infinite}.wx .fog{stroke:var(--mute)}.wx .bolt{fill:#ffd45c;stroke:#d69a16}
 @keyframes turn{to{transform:rotate(360deg)}}@keyframes fall{from{transform:translateY(-3px);opacity:0}30%{opacity:1}to{transform:translateY(5px);opacity:0}}.src{font-size:12px;color:var(--mute);margin-top:8px}.src a{color:inherit}</style>
-<section class="card" id="pogoda"><details><summary><h2><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Погода в Херсоні</h2></summary><div id="weather">Завантаження</div><div class="src">Дані: <a href="https://open-meteo.com/">Open-Meteo</a></div></details></section>
 <style>.ic{width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:.4em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:static}
 nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--line);background:var(--card);font-size:13px}
@@ -196,7 +196,9 @@ header .act{margin:12px 6px 0 0}
 #appclose{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
 #app details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}#app summary{font-weight:600;font-size:17px}#app details[open] summary{margin-bottom:8px}
 #app ol{padding-left:22px}#app li{margin:6px 0}.ph{width:22px;height:32px;vertical-align:-9px;margin-right:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-#app[hidden]{display:none}</style>
+#app[hidden]{display:none}
+.apk{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;padding:15px;border-radius:12px;background:var(--accent);color:var(--bg);font-size:18px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px #0004;transition:transform .12s}.apk:active{transform:scale(.97)}
+.apk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}</style>
 <style>.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.actions .act{margin:0;padding:10px 14px}.simple .actions{justify-content:center}
 .act{transition:transform .12s,background .2s}.act:active,nav a:active,.tel:active,.queues button:active{transform:scale(.95)}
 summary{min-height:44px;margin:0;padding:6px 8px;border-radius:12px;transition:background .2s,transform .12s;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -338,7 +340,7 @@ async function loadMap(){
   try{
     await feed();
     $('mapnote').textContent='Колір показує графік і повідомлення, а не фактичну наявність світла.';
-  }catch(e){$('mapnote').textContent='Будинки з’являться після запуску сайту на GitHub. У цьому перегляді карта не працює.'}
+  }catch(e){$('mapnote').textContent='Не вдалося завантажити карту. Оновіть сторінку трохи пізніше.'}
 }
 // свої вулиці на темному фоні, як у застосунку
 function drawStreets(streets){
@@ -407,12 +409,15 @@ function render(changed){
   if(!recent.length)feed.textContent='Свіжих повідомлень про світло поки немає';
 }
 // тема повідомлень; однакові правила в update.py та в застосунку
-const TOPIC=/електр(?!онн|ичк|омоб|осамок)|знеструм|обленерго|енергетик|енергосист|енерговуз|енергопостач|підстанц|блекаут|напруг[аиу] в мереж|(без|немає|нема|дали|зникло|вимкнули|увімкнули) світла|світл[ао] (немає|нема|дали|є|зникло|вимкнули|увімкнули|повернули|буде|не буде)|графік[а-яіїєґ]* (відключен|вимкнен)/;
+// показуємо тільки повідомлення про світло; ті самі правила в update.py
+const POWER=/(відключенн|вимкненн)[а-яіїєґ]* (електро|світла)|графік[а-яіїєґ]* [а-яіїєґ ]{0,20}(відключен|вимкнен)|(без|немає|нема|зникло|дали|повернули|увімкнули|вимкнули) (світла|світло|електро)|світл[ао] (немає|нема|зникло|дали|вимкнули|увімкнули|повернули)|знеструмл|знеструмлен|(відновил|відновлен)[а-яіїєґ]* (електро|світло)|(електро|світло)постачанн[а-яіїєґ]* (відновлен|припинен|відсутн)|аварійн[а-яіїєґ]* відключен|обленерго/;
+const OTHER=/тролейбус|електротранспорт|трамва|прям[а-яіїєґ]* (етер|ефір)|телеканал|суспільн|інтерв|підсумк|пункт[а-яіїєґ]* незламност/;
+const relevant=p=>!!p.outage||(POWER.test(low(p))&&!OTHER.test(low(p)));
 const DAMAGE=/аварі|пошкод|обрив|поломк|несправн|знеструм|блекаут|обстріл|удар|влучанн|без (світла|електро)/;
 const RESTORED=/(?<!не )(?<!частково )(відновили|відновлено|заживили|заживлено|повернули світло|світло повернули)/;
 const low=p=>p.text.toLowerCase();
 function fresh(p){
-  if(!TOPIC.test(low(p)))return false;
+  if(!relevant(p))return false;
   const o=p.outage,m=clock();
   if(o)return o.date>day(0)||(o.date===day(0)&&o.to*60>m);
   return Date.now()-new Date(p.posted)<864e5;
@@ -422,7 +427,7 @@ function accident(){
   let found=null;
   for(const p of data.posts){
     const t=low(p);
-    if(!TOPIC.test(t)||Date.now()-new Date(p.posted)>432e5)continue;
+    if(!relevant(p)||Date.now()-new Date(p.posted)>432e5)continue;
     if(RESTORED.test(t)&&!/частково/.test(t))found=null;else if(DAMAGE.test(t))found=p;
   }
   return found;
@@ -674,7 +679,7 @@ async function weather(){
     if(!res.ok)throw 0;
     const {current:c,daily:d}=await res.json(),box=$('weather');
     box.innerHTML=`<div class="now">${icon(c.weather_code)}<b>${deg(c.temperature_2m)}</b><span>${sky(c.weather_code)}, відчувається як ${deg(c.apparent_temperature)}, вітер ${Math.round(c.wind_speed_10m)} м/с</span></div><div class="days">`+d.time.map((t,i)=>`<div class="wd"><span>${new Date(t+'T12:00').toLocaleDateString('uk-UA',{weekday:'short',day:'numeric'})}</span>${icon(d.weather_code[i])}<b>${deg(d.temperature_2m_max[i])}</b><span>${deg(d.temperature_2m_min[i])}</span></div>`).join('')+'</div>';
-  }catch(e){$('weather').textContent='Прогноз зараз недоступний. У цьому перегляді він не завантажується.'}
+  }catch(e){$('weather').textContent='Прогноз зараз недоступний. Спробуйте пізніше.'}
 }
 weather();setInterval(weather,18e5);
 async function load(){try{const res=await fetch('data.json?'+Date.now());if(!res.ok)throw 0;data=await res.json();render()}catch(e){$('left').textContent='Не вдалося завантажити повідомлення'}}
@@ -697,34 +702,83 @@ $('share').onclick=async()=>{
     setTimeout(()=>b.lastChild.textContent='Поділитися',2000);
   }catch(e){if(e.name!=='AbortError')prompt('Скопіюйте текст',all)}
 };
-const plain=t=>t.toLowerCase().replace(/(^|\s)(вулиця|вул|проспект|просп|провулок|пров|площа|шосе)(?=[\s.]|$)\.?/g,' ').replace(/\s+/g,' ').trim();
+const tokens=n=>[...new Set((n.replace(/(?<=[а-яіїєґ])[А-ЯІЇЄҐ]{1,2}(?![а-яіїєґ])/g,' ').replace(/(?<=[а-яіїєґ])(?=[А-ЯІЇЄҐ])/g,' ').replace(/(?<![\p{L}\d])(вулиця|вул|проспект|просп|провулок|пров|проїзд|площа|пл|шосе|бульвар|узвіз|тупик|м|Херсон|с)(?![\p{L}\d])\.?/giu,' ').replace(/’/g,"'").replace(/(?<=\p{L})(?=\d)|(?<=\d)(?=\p{L}{2})/gu,' ').toLowerCase().match(/[\p{L}\d']+/gu)||[]).filter(w=>w.length>1||/^\d$/.test(w)))].sort();
+const num=t=>{const x=t.match(/^\s*(\d+)/);return x?+x[1]:null};
+const exact=t=>t.toLowerCase().replace(/[\s.]/g,'').replace(/a/g,'а').replace(/b/g,'в');
+// графік перелічує номери пачками, тут розбираємо їх на вулиці й будинки
+function parseAddr(){
+  const out=[];let village=false,last;
+  const hasVillage=t=>/(^|\s)с\.\s*[А-ЯІЄ]/.test(t);
+  for(const [sub,segment] of addr){
+    if(sub!==last){village=false;last=sub}
+    for(let block of segment.split(/(?<=\d\s)(?=(?:м\.\s*)?Херсон\s|с\.)/)){
+      if(hasVillage(block))village=true;
+      if(/^(м\.\s*)?Херсон(?!\p{L})/u.test(block))village=false;
+      block=block.replace(/^(м\.\s*)?Херсон(?!\p{L}),?\s*((2 та [34]|Центр|Забалка|Житлоселищ?е|Воєнка|Сухарка|Північний|Таврійський|Дніпровський|Шуменський( район)?)(?!\p{L}),?\s*)*/u,'');
+      let current=null;
+      for(const part of block.split(/,(?![^()]*\))/)){
+        if(hasVillage(part))village=true;
+        const aliases=[...part.matchAll(/\(([^)\d]*)\)/g)].map(x=>x[1]),text=part.replace(/\([^)]*\)/g,' ').trim();
+        const m=text.startsWith('корп')?null:text.match(/[А-ЯІЇЄҐа-яіїєґ’']{3}.*?\s\d+[А-Яа-я]?(?=\s*($|[:\/]|-\s*\d))/);
+        let rest;
+        if(m){
+          const at=m.index+m[0].match(/\d+[А-Яа-я]?$/).index;
+          current=[text.slice(0,at),...aliases].map(tokens).filter(k=>k.length);
+          rest=text.slice(at);
+        }else if(/^\d/.test(text))rest=text;
+        else continue;
+        if(current&&!village){
+          const items=rest.split(','),ranges=[];
+          for(const r of items){const [a,b]=r.split('-').map(num);if(a!=null)ranges.push([a,b>=a?b:a])}
+          for(const key of current)out.push({key,id:key.join(' '),ranges,exact:items.map(exact),sub});
+        }
+      }
+    }
+  }
+  return out;
+}
+let parsed;
+function queuesFor(street,house){
+  parsed??=parseAddr();
+  const key=tokens(street),n=num(house);
+  if(!key.length||n==null)return[];
+  let same=parsed.filter(e=>e.id===key.join(' '));
+  if(!same.length){const near=parsed.filter(e=>e.key.every(w=>key.includes(w))||key.every(w=>e.key.includes(w)));if(new Set(near.map(e=>e.id)).size===1)same=near}
+  // спочатку шукаємо саме такий номер, і лише потім у проміжках
+  let hit=same.filter(e=>e.exact.includes(exact(house)));
+  if(!hit.length)hit=same.filter(e=>e.ranges.some(([a,b])=>a<=n&&n<=b));
+  return[...new Set(hit.map(e=>e.sub))].sort();
+}
 function showHouse(h){
   $('karta').scrollIntoView({behavior:'smooth'});
   map.setView(h.layer.getBounds().getCenter(),18,{animate:false});
   h.layer.openPopup();
 }
 function find(){
-  const typed=$('street').value.trim().toLowerCase(),box=$('hits');box.textContent='';
-  const parts=typed.match(/^(.*?)[\s,]+(\d+[а-яіїєґ]?)$/),v=plain(parts?parts[1]:typed);
-  if(v.length<3)return;
-  const all=addr.filter(a=>a[1].toLowerCase().includes(v));
-  const found=parts?houses.filter(h=>{const i=h.name.lastIndexOf(', ');return i>0&&h.name.slice(i+2).toLowerCase()===parts[2]&&plain(h.name.slice(0,i)).includes(v)}).slice(0,5):[];
-  for(const h of found){
-    const d=document.createElement('div');d.className='hit';
-    const x=document.createElement('div');x.textContent=h.name+(h.subs.length?' · черга '+h.subs.join(', '):' · черга невідома');
-    const b=document.createElement('button');b.textContent='На карті';b.onclick=()=>showHouse(h);
-    d.append(x,b);box.append(d);
+  const typed=$('street').value.trim(),box=$('hits');box.textContent='';
+  const parts=typed.match(/^(.*?)[\s,]+(\d+\s?[а-яіїєґa-z]?(\/\d+)?)$/i),street=(parts?parts[1]:typed).trim();
+  const words=tokens(street);
+  if(!words.join('').length||street.length<3)return;
+  if(!parts){box.append('Допишіть номер будинку, наприклад: '+street+' 6');return}
+  if(!addr.length){box.append('Адреси ще завантажуються.');return}
+  const house=parts[2].replace(/\s/g,'').toUpperCase();
+  // будинок на карті дає повну назву вулиці
+  const onMap=houses.find(h=>{const i=h.name.lastIndexOf(', ');if(i<0||exact(h.name.slice(i+2))!==exact(house))return false;const t=tokens(h.name.slice(0,i));return words.every(w=>t.some(x=>x.startsWith(w)))});
+  const mapStreet=onMap?onMap.name.slice(0,onMap.name.lastIndexOf(', ')):'';
+  let subs=queuesFor(street,house);
+  if(!subs.length&&mapStreet)subs=queuesFor(mapStreet,house);
+  if(!subs.length&&onMap)subs=onMap.subs;
+  const name=(mapStreet||street.charAt(0).toUpperCase()+street.slice(1))+', '+house;
+  if(!subs.length){box.append(name+': такої адреси в графіку немає. Перевірте назву вулиці й номер.');return}
+  const d=document.createElement('div');d.className='hit';
+  const x=document.createElement('div');x.textContent=name+' · черга '+subs.join(', ');d.append(x);
+  for(const n of [...new Set(subs.map(v=>+v[0]))]){
+    const b=document.createElement('button');b.textContent='Обрати чергу '+n;
+    b.onclick=()=>{pick(n);$('status').scrollIntoView({behavior:'smooth',block:'center'})};
+    d.append(b);
   }
-  if(parts&&!found.length)box.append(houses.length?'Такого будинку на карті немає. Нижче вулиця з графіка.':'Будинки на карті ще не завантажились.');
-  if(!all.length){if(!found.length)box.append(' Вулицю в графіку не знайдено.');return}
-  for(const [sub,text] of all.slice(0,25)){
-    const d=document.createElement('div');d.className='hit';
-    const x=document.createElement('div');x.textContent=text;
-    const b=document.createElement('button');b.textContent='Черга '+sub;
-    b.onclick=()=>{pick(+sub[0]);$('status').scrollIntoView({behavior:'smooth',block:'center'})};
-    d.append(x,b);box.append(d);
-  }
-  if(all.length>25)box.append(`Показано 25 з ${all.length}, уточніть назву`);
+  if(onMap){const b=document.createElement('button');b.textContent='На карті';b.onclick=()=>showHouse(onMap);d.append(b)}
+  box.append(d);
 }
 $('street').oninput=find;
 // на сайті: зберігаємо файли, щоб відкривався без інтернету
