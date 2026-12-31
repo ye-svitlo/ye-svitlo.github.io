@@ -67,7 +67,7 @@ def find(entries, street, house):
 
 QUERY = """[out:json][timeout:180];
 area["name"="Херсон"]["place"="city"]->.a;
-(way["building"](area.a);relation["building"](area.a);way["highway"]["name"](area.a);node["place"~"^(suburb|neighbourhood|quarter)$"](area.a););
+(way["building"](area.a);relation["building"](area.a);way["highway"](area.a);node["place"~"^(suburb|neighbourhood|quarter)$"](area.a););
 out body geom;"""
 FALLBACK = QUERY.replace('area["name"="Херсон"]["place"="city"]->.a;\n', "").replace("(area.a)", "(46.60,32.52,46.72,32.70)")
 
@@ -79,7 +79,7 @@ def fetch(query):
 if __name__ == "__main__":
     entries = parse(json.load(open("addresses.json", encoding="utf-8")))
     ways = fetch(QUERY) or fetch(FALLBACK)
-    old, places, buildings = {}, [], []
+    old, places, buildings, streets = {}, [], [], []
     for w in ways:
         tags = w.get("tags", {})
         if "place" in tags:
@@ -88,6 +88,9 @@ if __name__ == "__main__":
             for key in ("old_name", "old_name:uk", "alt_name", "name:uk"):
                 if key in tags:
                     old.setdefault(tags.get("name"), set()).update(tags[key].split(";"))
+            if "geometry" in w:
+                streets.append([tags.get("name:uk") or tags.get("name"), tags["highway"],
+                    [[round(p["lat"], 5), round(p["lon"], 5)] for p in w["geometry"]]])
         else:
             buildings.append(w)
     houses = []
@@ -103,4 +106,4 @@ if __name__ == "__main__":
             houses.append([", ".join(filter(None, [street, house])), subs, shape])
     print(f"Будинків у OSM: {len(houses)}, знайдено чергу: {sum(bool(h[1]) for h in houses)}")
     if not houses: sys.exit("Порожня карта")
-    json.dump({"houses": houses, "places": places}, open("map.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"houses": houses, "places": places, "streets": streets}, open("map.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

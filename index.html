@@ -111,7 +111,7 @@ nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:14px;padd
 .hit button{flex:none;font:inherit;font-size:13px;font-weight:600;border:0;border-radius:8px;padding:6px 10px;background:var(--tint);color:var(--accent);cursor:pointer}</style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>#map{height:420px;border-radius:12px;background:var(--soft);z-index:0;margin-bottom:10px}
-#map{background:#1f1e1d}#map .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+#map{background:#1f1e1d}.sname span{position:absolute;white-space:nowrap;font:500 11px Inter,sans-serif;color:#b9b6ac;text-shadow:0 0 3px #1f1e1d,0 0 3px #1f1e1d}
 #map .leaflet-control-zoom a,#map .leaflet-control-attribution,#map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{background:#30302e;color:#faf9f5;border-color:#45443f}#map .leaflet-control-attribution a{color:#85aad4}
 .dname span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 13px Inter,sans-serif;color:#faf9f5;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}
 .act{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer;margin:0 6px 10px 0}.act[aria-pressed=true]{background:var(--tint);color:var(--accent)}
@@ -327,6 +327,7 @@ async function addHouses(list){
 async function feed(){
   const res=await fetch('map.json');if(!res.ok)throw 0;
   const got=await res.json();
+  drawStreets(got.streets||[]);
   districts(got.places);
   await addHouses(got.houses);
 }
@@ -339,8 +340,38 @@ async function loadMap(){
     $('mapnote').textContent='Колір показує графік і повідомлення, а не фактичну наявність світла.';
   }catch(e){$('mapnote').textContent='Будинки з’являться після запуску сайту на GitHub. У цьому перегляді карта не працює.'}
 }
+// свої вулиці на темному фоні, як у застосунку
+function drawStreets(streets){
+  if(!streets.length)return;
+  map.createPane('streets').style.zIndex=350;
+  const renderer=L.canvas({pane:'streets'});
+  const major=/^(motorway|trunk|primary|secondary|tertiary)/,small=/^(footway|path|steps|cycleway|track|pedestrian)$/;
+  for(const [,kind,line] of streets.slice().sort((a,b)=>major.test(a[1])-major.test(b[1]))){
+    const w=major.test(kind)?5:small.test(kind)?1.5:3;
+    L.polyline(line,{renderer,smoothFactor:2,interactive:false,weight:w,opacity:1,color:major.test(kind)?'#8a7338':small.test(kind)?'#35342f':'#4a4843'}).addTo(map);
+  }
+  const names=L.layerGroup().addTo(map);
+  function label(){
+    names.clearLayers();
+    if(map.getZoom()<15)return;
+    const view=map.getBounds(),seen=new Set();
+    for(const [name,,line] of streets){
+      if(!name||seen.has(name)||seen.size>80)continue;
+      for(let i=1;i<line.length;i++){
+        const a=map.latLngToLayerPoint(line[i-1]),b=map.latLngToLayerPoint(line[i]),mid=[(line[i-1][0]+line[i][0])/2,(line[i-1][1]+line[i][1])/2];
+        if(a.distanceTo(b)<40||!view.contains(mid))continue;
+        let turn=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+        if(turn>90)turn-=180;if(turn<-90)turn+=180;
+        const el=document.createElement('span');el.textContent=name;el.style.transform=`translate(-50%,-50%) rotate(${turn}deg)`;
+        L.marker(mid,{interactive:false,icon:L.divIcon({className:'sname',html:el,iconSize:[0,0]})}).addTo(names);
+        seen.add(name);break;
+      }
+    }
+  }
+  map.on('moveend',label);label();
+}
 function basemap(){
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+  map.setMaxZoom(19);map.attributionControl.addAttribution('&copy; OpenStreetMap');
 }
 function render(changed){
   const m=clock(),slot=Math.floor(m/180),off=isOff(q,slot);
