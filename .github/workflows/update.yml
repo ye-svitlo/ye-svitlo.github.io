@@ -1,0 +1,32 @@
+name: update
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 update.py
+      - uses: actions/cache@v4
+        id: map
+        with:
+          path: map.json
+          key: map-${{ hashFiles('map.py', 'addresses.json') }}
+      - if: steps.map.outputs.cache-hit != 'true'
+        run: python3 map.py
+        continue-on-error: true
+      - run: mkdir public && cp index.html data.json addresses.json meme.jpg gen.jpg bulb.jpg candle.jpg svitlo.apk version.json sw.js manifest.webmanifest icon-*.png public/ && if [ -f gerb.svg ]; then cp gerb.svg public/; fi && true && if [ -f map.json ]; then cp map.json public/; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
