@@ -52,7 +52,10 @@ header .demo{margin-right:48px}#ny{display:none;text-align:center;padding-top:8p
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:none}.newyear #snow{display:block}
 @media (prefers-reduced-motion:reduce){.newyear #snow{display:none}}</style>
 <canvas id="snow" aria-hidden="true"></canvas>
-<header><button id="themebtn" aria-label="Темна або світла тема" title="Темна або світла тема"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg></button><button id="flake" aria-label="Новорічна тема" title="Новорічна тема"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path id="arm" d="M0 0V-10M0-6l-3-3M0-6l3-3"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg></button><span class="demo">Чернетка: повідомлення додані вручну</span><h1><img id="gerb" src="gerb.svg" alt="Герб Херсона" width="42" height="50">Є світло?</h1><p>Херсон. За графіком і повідомленнями МВА, аварії тут не враховані.</p><div id="time"></div><button class="act" id="bigfont" aria-pressed="false"><b aria-hidden="true">А+</b> Великий шрифт</button> <button class="act" id="simple" aria-pressed="false">Простий режим</button></header>
+<header><button id="themebtn" aria-label="Темна або світла тема" title="Темна або світла тема"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg></button><button id="flake" aria-label="Новорічна тема" title="Новорічна тема"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path id="arm" d="M0 0V-10M0-6l-3-3M0-6l3-3"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg></button><span class="demo">Чернетка: повідомлення додані вручну</span><h1><img id="gerb" src="gerb.svg" alt="Герб Херсона" width="42" height="50">Є світло?</h1><p>Херсон. За графіком і повідомленнями МВА, аварії тут не враховані.</p><div id="time"></div><button class="act" id="getapp">⤓ Завантажити додаток</button> <button class="act" id="bigfont" aria-pressed="false"><b aria-hidden="true">А+</b> Великий шрифт</button> <button class="act" id="simple" aria-pressed="false">Простий режим</button></header>
+<dialog id="dl" aria-labelledby="dlh"><button id="dlclose" aria-label="Закрити">✕</button><h2 id="dlh">Який у вас пристрій?</h2>
+<div id="dlpick"><button data-d="android">Android</button><button data-d="iphone">iPhone / iPad</button><button data-d="pc">Комп'ютер</button></div>
+<div id="dlbody"></div></dialog>
 <div id="stale" class="note" role="status" hidden></div>
 <div id="mine" style="scroll-margin-top:60px"><div class="label"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Ваша черга</div><div class="queues" id="queues"><div id="pill"></div></div></div>
 <section class="card" id="adresa"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Не знаєте свою чергу? Напишіть адресу</h2><input id="street" placeholder="Вулиця і номер, напр. Бериславське 6А" aria-label="Назва вулиці"><div id="hits"></div></section>
@@ -198,7 +201,11 @@ header .act{margin:12px 6px 0 0}
 #app ol{padding-left:22px}#app li{margin:6px 0}.ph{width:22px;height:32px;vertical-align:-9px;margin-right:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 #app[hidden]{display:none}
 .apk{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;padding:15px;border-radius:12px;background:var(--accent);color:var(--bg);font-size:18px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px #0004;transition:transform .12s}.apk:active{transform:scale(.97)}
-.apk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}</style>
+.apk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#dl[open]{animation:dlin .3s cubic-bezier(.2,.8,.2,1)}@keyframes dlin{from{opacity:0;transform:translateY(20px) scale(.96)}}@media(prefers-reduced-motion:reduce){#dl[open]{animation:none}}
+#dl{margin:auto;width:min(440px,calc(100% - 32px));max-height:85vh;border:0;border-radius:16px;padding:20px;background:var(--bg);color:inherit}#dl::backdrop{background:#0009}
+#dl h2{margin:0 36px 12px 0}#dlclose{position:absolute;top:10px;right:10px;background:none;border:0;color:inherit;font-size:20px;cursor:pointer;padding:6px}
+#dlpick{display:grid;gap:8px}#dlpick button{font:inherit;font-weight:600;padding:14px;border-radius:12px;border:2px solid #8886;background:none;color:inherit;cursor:pointer}#dlpick button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}</style>
 <style>.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.actions .act{margin:0;padding:10px 14px}.simple .actions{justify-content:center}
 .act{transition:transform .12s,background .2s}.act:active,nav a:active,.tel:active,.queues button:active{transform:scale(.95)}
 summary{min-height:44px;margin:0;padding:6px 8px;border-radius:12px;transition:background .2s,transform .12s;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -614,6 +621,19 @@ $('themebtn').onclick=()=>{
 {const card=$('app');let off=false;try{off=localStorage.getItem('noapp')==='1'}catch(e){}
 card.hidden=off||matchMedia('(display-mode:standalone)').matches;
 $('appclose').onclick=()=>{card.hidden=true;try{localStorage.setItem('noapp','1')}catch(e){}}}
+// кнопка «Завантажити додаток»: вибір пристрою
+{const dl=$('dl'),body=$('dlbody'),btns=[...$('dlpick').children];
+const [ios,android]=$('app').querySelectorAll('details');
+const show=d=>{
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
+  body.textContent='';
+  if(d==='pc'){body.innerHTML="<p>Окремої програми для комп'ютера немає. У <b>Chrome</b> або <b>Edge</b> сайт можна встановити як застосунок: натисніть значок встановлення праворуч в адресному рядку.</p>";return}
+  for(const n of (d==='android'?android:ios).querySelectorAll(':scope .apk, :scope ol, :scope p'))body.append(n.cloneNode(true));
+};
+btns.forEach(b=>b.onclick=()=>show(b.dataset.d));
+$('getapp').onclick=()=>{show(/android/i.test(navigator.userAgent)?'android':/iphone|ipad/i.test(navigator.userAgent)?'iphone':'');dl.showModal()};
+$('dlclose').onclick=()=>dl.close();
+dl.onclick=e=>{if(e.target===dl)dl.close()};}
 // анонімна статистика: працює, лише якщо у version.json вказана адреса лічильника
 (async()=>{
   try{
@@ -624,7 +644,7 @@ $('appclose').onclick=()=>{card.hidden=true;try{localStorage.setItem('noapp','1'
     const send=event=>fetch(stats.replace(/\/$/,'')+'/ping',{method:'POST',keepalive:true,body:JSON.stringify({id,kind:'site',event})}).catch(()=>{});
     $('statsnote').hidden=false;send('open');
     setInterval(()=>{if(!document.hidden)send('alive')},18e4);
-    document.querySelector('a[href="svitlo.apk"]').addEventListener('click',()=>send('download'));
+    document.addEventListener('click',e=>{if(e.target.closest('a[href="svitlo.apk"]'))send('download')});
   }catch(e){}
 })();
 // панель знизу: показує, де ви, і підсвічує розділ після переходу

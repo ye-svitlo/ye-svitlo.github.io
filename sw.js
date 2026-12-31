@@ -1,5 +1,5 @@
 // спочатку мережа, а якщо її немає або вона повільна, то збережена копія
-const CACHE='svitlo-9';
+const CACHE='svitlo-10';
 const SHELL=['./','index.html','data.json','addresses.json','meme.jpg','gen.jpg','bulb.jpg','candle.jpg','manifest.webmanifest','icon-192.png'];
 const LIB='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
 const EXTRA=['map.json',LIB+'js',LIB+'css'];
