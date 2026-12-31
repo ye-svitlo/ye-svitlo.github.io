@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Є світло? Херсон</title>
+<meta name="claude:search" content="Макет сайту, який показує, чи є світло в Херсоні за графіком відключень. Вибір черги, поточний час, таймер до перемикання, шкала доби та стрічка повідомлень. Дані приблизні.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--line:#e3e0d5;--text:#141413;--mute:#6f6e68;--accent:#2a4770;--tint:#e0e7f2}
+:root{color-scheme:light}html[data-theme=dark]{color-scheme:dark;--bg:#262624;--card:#30302e;--soft:#1f1e1d;--line:#45443f;--text:#faf9f5;--mute:#a9a79e;--accent:#85aad4;--tint:#2d3846}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;padding:32px 16px}
+h1,h2,.big{font-family:"Source Serif 4",Georgia,serif;font-weight:500}
+main{max-width:640px;margin:auto;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;animation:up .5s ease both}
+.card:nth-of-type(2){animation-delay:.08s}.card:nth-of-type(3){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="theme-color" content="#262624"><link rel="icon" type="image/png" href="icon-tab.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bulb" viewBox="0 0 48 64">
+<path style="fill:var(--glass);stroke:var(--edge);transition:fill .5s,stroke .5s" stroke-width="2" stroke-linejoin="round" d="M17 44C17 37 6 33 6 20.5C6 10.8 14 3 24 3s18 7.800 18 17.500C42 33 31 37 31 44Z"/>
+<path fill="none" style="stroke:var(--wire);transition:stroke .5s" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M21 44L19 24l2.500-3 2.500 3 2.500-3 2.500 3L27 44"/>
+<path fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.200" stroke-linecap="round" d="M11.500 19c.600-5 4-8.800 8.500-10"/>
+<path fill="#9b988f" d="M16.500 44h15v11a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z"/>
+<path fill="none" stroke="#6d6a63" stroke-width="1.500" d="M16.500 48.500l15-1.500M16.500 53l15-1.500"/>
+<path fill="#57554f" d="M20 58h8l-2 4h-4Z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4"/></symbol><symbol id="i-bat" viewBox="0 0 24 24"><path d="M3 8h16v8H3zM22 11v2M6 11v2"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a13 13 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol></svg>
+<main>
+<a id="alarm" role="alert" hidden><b>Увага: є повідомлення про аварію на лініях</b><span>Графіки зараз можуть не діяти. Дізнавайтесь за номерами:</span></a><div id="alarmtel" hidden><a href="tel:0800500629">0800 500 629</a><a href="tel:+380552480620">0552 48 06 20</a></div>
+<style>.bulb{flex:none;--glass:transparent;--edge:var(--mute);--wire:var(--mute);overflow:visible;transition:filter .5s}
+.on .bulb{--glass:#ffd45c;--edge:#d69a16;--wire:#8a5a00;filter:drop-shadow(0 0 7px #ffc52fcc);animation:lit .7s ease}
+.maybe .bulb{--glass:#ffd45c55;--edge:#c29a3a;--wire:#a57a1c}
+@keyframes lit{0%,30%{opacity:.35}20%,45%{opacity:1}38%{opacity:.6}}
+.status .bulb{width:56px;height:75px}.row .bulb{width:24px;height:32px}</style>
+<style>header h1{font-size:30px;line-height:1.2}header p{color:var(--mute);margin-top:4px}
+#time{font:500 40px/1.2 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums;margin-top:12px;min-height:48px}
+.demo{display:inline-block;background:var(--tint);color:var(--accent);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:500;margin-bottom:12px}
+.queues{display:grid;grid-template-columns:repeat(6,1fr);background:var(--soft);border-radius:12px;padding:4px;position:relative}
+.queues button{font:inherit;font-weight:500;background:none;border:0;color:var(--mute);padding:8px 0;cursor:pointer;position:relative;border-radius:9px;transition:color .25s}
+.queues button[aria-pressed=true]{color:var(--text)}
+.queues button:focus-visible{outline:2px solid var(--accent)}
+#pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/6);background:var(--card);border-radius:9px;box-shadow:0 1px 3px #0002;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+.label{font-size:13px;color:var(--mute);margin-bottom:6px}</style>
+<style>header{position:relative;min-width:0}
+#flake{position:absolute;top:-6px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;display:grid;place-items:center;transition:transform .4s,color .3s}
+#flake:hover{transform:rotate(60deg)}#flake[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+header .demo{margin-right:48px}#ny{display:none;text-align:center;padding-top:8px}.newyear #ny{display:block;animation:up .5s ease both}
+#ny h2{font-size:24px;margin:6px 0 4px}#ny p{color:var(--mute)}
+#garland{width:100%;height:34px;display:block}#garland circle{animation:blink 2.4s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:none}.newyear #snow{display:block}
+@media (prefers-reduced-motion:reduce){.newyear #snow{display:none}}</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header><button id="themebtn" aria-label="Темна або світла тема" title="Темна або світла тема"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg></button><button id="flake" aria-label="Новорічна тема" title="Новорічна тема"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path id="arm" d="M0 0V-10M0-6l-3-3M0-6l3-3"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg></button><span class="demo">Чернетка: повідомлення додані вручну</span><h1><img id="gerb" src="gerb.svg" alt="Герб Херсона" width="42" height="50">Є світло?</h1><p>Херсон. За графіком і повідомленнями МВА, аварії тут не враховані.</p><div id="time"></div><button class="act" id="bigfont" aria-pressed="false"><b aria-hidden="true">А+</b> Великий шрифт</button> <button class="act" id="simple" aria-pressed="false">Простий режим</button></header>
+<div id="stale" class="note" role="status" hidden></div>
+<div id="mine" style="scroll-margin-top:60px"><div class="label"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Ваша черга</div><div class="queues" id="queues"><div id="pill"></div></div></div>
+<section class="card status" id="status" aria-live="polite"><svg class="bulb" viewBox="0 0 48 64" aria-hidden="true"><use href="#bulb"/></svg><div id="stext"><div class="big" id="big"></div><div class="sub" id="sub"></div><div class="sub" id="left"></div><div class="actions"><button class="act" id="share"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Поділитися</button><button class="act" id="print">Надрукувати графік</button></div></div></section>
+<div id="charge" class="note" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-bat"/></svg><span></span></div>
+<section class="card" id="app"><button id="appclose" aria-label="Сховати">✕</button>
+<h2>Набридло дивитися на сайті? Встановіть додаток</h2><p>Для Android є окрема програма зі сповіщеннями та віджетом. Для iPhone програми немає, є тільки сайт.</p>
+<details><summary><span><svg class="ph" viewBox="0 0 24 36" aria-hidden="true"><rect x="3" y="2" width="18" height="32" rx="4"/><path d="M9 5h6"/></svg>iPhone</span></summary><ol><li>Окремої програми для iPhone немає. Відкрийте цей сайт у <b>Safari</b>.</li><li>Натисніть <b>«Поділитися»</b>: квадрат зі стрілкою вгору.</li><li>Оберіть <b>«На Початковий екран»</b>.</li><li>Натисніть <b>«Додати»</b>.</li></ol></details>
+<details><summary><span><svg class="ph" viewBox="0 0 24 36" aria-hidden="true"><rect x="3" y="2" width="18" height="32" rx="4"/><circle cx="12" cy="6" r=".8"/><path d="M9 30h6"/></svg>Android</span></summary><a class="tel" href="svitlo.apk" download>Завантажити програму (APK)</a><ol><li>Натисніть кнопку і дочекайтесь завантаження.</li><li>Відкрийте файл <b>svitlo.apk</b>.</li><li>Якщо телефон попередить про невідоме джерело, дозвольте встановлення для браузера.</li><li>Натисніть <b>«Встановити»</b> і дозвольте сповіщення.</li></ol><p>Android 7 і новіші.</p></details></section>
+<section class="card" id="ny"><svg id="garland" viewBox="0 0 600 34" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><h2 id="wish"></h2><p>Нехай у кожній черзі буде світло, а в кожному домі тепло й спокій.</p></section>
+<style>html{scroll-behavior:smooth}section[id]{scroll-margin-top:60px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;display:flex;gap:4px;overflow-x:auto;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+nav a{color:var(--text);text-decoration:none;font-weight:500;font-size:14px;padding:6px 12px;border-radius:8px;white-space:nowrap}nav a:hover{background:var(--tint)}
+#city{display:block;width:100%;height:290px;touch-action:pan-y;cursor:grab}#city:active{cursor:grabbing}
+.hint{font-size:12px;color:var(--mute);text-align:center;margin-bottom:12px}.about p+p{margin-top:8px}
+.joke{position:relative;background:linear-gradient(150deg,#2f3a4b,#202124 62%);isolation:isolate;color:#f4f2ec;border-radius:12px;overflow:hidden;padding:18px 40% 26px 16px;min-height:300px}
+.joke img{position:absolute;right:0;bottom:0;width:58%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);animation:in 1.4s ease both;mix-blend-mode:lighten;filter:brightness(.92) contrast(1.08)}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+.joke p,.joke ul{position:relative;text-shadow:0 0 6px #262624,0 0 6px #262624;font-size:14px}.about .joke a{color:#a9c8ec}
+.joke small{position:absolute;right:10px;bottom:6px;color:#a9a79e;font-size:11px}
+@media (max-width:420px){.joke{padding-right:30%}}.about ul{margin:8px 0;padding-left:20px}.about a{color:var(--accent)}</style>
+<nav><a href="#mine"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Моя</span></a><a href="#all"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Черги</span></a><a href="#karta"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>Карта</span></a><a href="#adresa"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Адреса</span></a><a href="#phones"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg><span>Телефони</span></a><a href="#news"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg><span>Новини</span></a><a href="#pogoda"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Погода</span></a></nav>
+<section class="card about"><canvas id="city" role="img" aria-label="Шість будинків, по одному на чергу. У кого є світло, у того горять вікна."></canvas><div class="hint">Покрутіть пальцем або мишею. Натисніть на будинок, щоб обрати чергу.</div>
+<div class="joke"><img class="plain" src="meme.jpg" alt="Жартівливе фото: чоловік із намальованими вусами в кепці «Херсонобленерго» на тлі лампочки" decoding="async"><p>Сайт показує, чи має зараз бути світло в кожній черзі Херсона і коли наступне відключення.</p>
+<ul><li>графік: «Графік екстрених відключень Херсонського енерговузла»;</li><li>повідомлення: Telegram-канал МВА <a href="https://t.me/yaroslavshanko">@yaroslavshanko</a>;</li><li>карта: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, погода: <a href="https://open-meteo.com/">Open-Meteo</a>.</li></ul>
+<p>Це не офіційний сайт. Аварії та обстріли він не бачить, тому світла може не бути навіть тоді, коли за графіком воно є.</p></div></section>
+<style>.row{display:grid;grid-template-columns:24px 5.5em 1fr;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:10px 4px;cursor:pointer;transition:background .25s}
+.row:hover,.row[aria-pressed=true]{background:var(--tint)}
+.row i{font-style:normal}.row b{font-weight:600}.row span{color:var(--mute)}.row strong{display:block;color:var(--text);font-weight:500}
+.row.on strong{color:var(--accent)}</style>
+<section class="card" id="all"><h2><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Усі черги зараз</h2><div id="table"></div><div class="src">«Є світло до» означає можливе вимкнення за графіком, якщо повідомлення ще не було.</div></section>
+
+<style>.status{display:flex;gap:18px;align-items:center}
+.big{font-size:26px;line-height:1.25}.sub{color:var(--mute);font-variant-numeric:tabular-nums}
+.swap{animation:up .35s ease}</style>
+
+<style>h2{font-size:19px;margin-bottom:14px}
+.bar{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:3px;height:38px}
+.bar i{background:var(--accent);border-radius:5px;transform-origin:bottom;animation:grow .5s ease both;transition:background .35s}
+.bar i.no{background:var(--soft);border:1px solid var(--line)}
+@keyframes grow{from{transform:scaleY(0)}}
+#now{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--text);border-radius:2px;transition:left .5s}
+.hours{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;font-size:12px;color:var(--mute);margin-top:8px}
+.bar i.maybe,.legend b.maybe{background:repeating-linear-gradient(45deg,var(--soft) 0 4px,var(--line) 4px 7px)}
+.legend{flex-wrap:wrap;display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--accent)}
+.legend b.no{background:var(--soft);border:1px solid var(--line)}</style>
+<section class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Графік на день</h2><div class="days2"><button class="act" id="d0" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Сьогодні</button><button class="act" id="d1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Завтра</button></div><div class="bar" id="bar"><span id="now"></span></div><div class="hours" id="hours"></div><div class="legend"><span><b></b>світло за графіком</span><span><b class="maybe"></b>можливе відключення</span><span><b class="no"></b>є повідомлення</span></div></section>
+
+<style>.msg{border-top:1px solid var(--line);padding:12px 0}.msg:last-child{padding-bottom:0}
+.msg p{white-space:pre-line;overflow-wrap:anywhere}.msg a{color:var(--accent)}
+.msg time{font-size:12px;color:var(--mute);display:block}</style>
+<style>#street{width:100%;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+#street:focus{outline:2px solid var(--accent)}
+.hit{display:flex;gap:12px;align-items:start;border-top:1px solid var(--line);padding:10px 0;animation:up .3s ease}
+.hit:first-child{margin-top:12px}.hit div{flex:1;min-width:0;overflow-wrap:anywhere;max-height:7.5em;overflow:auto}
+.hit button{flex:none;font:inherit;font-size:13px;font-weight:600;border:0;border-radius:8px;padding:6px 10px;background:var(--tint);color:var(--accent);cursor:pointer}</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>#map{height:420px;border-radius:12px;background:var(--soft);z-index:0;margin-bottom:10px}
+#map{background:#1f1e1d}#map .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+#map .leaflet-control-zoom a,#map .leaflet-control-attribution,#map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{background:#30302e;color:#faf9f5;border-color:#45443f}#map .leaflet-control-attribution a{color:#85aad4}
+.dname span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 13px Inter,sans-serif;color:#faf9f5;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}
+.act{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer;margin:0 6px 10px 0}.act[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+#mapnote{font-size:13px;color:var(--mute)}.legend b.both{background:#8b6bb0}.legend b.off{background:#0d0d0c;border:1px solid #8a877f}.legend b.wait{background:#c29a3a}.legend b.none{background:#3c3a35}</style>
+<div class="pic left"><img src="candle.jpg" alt="Свічка в долонях" loading="lazy" decoding="async"><h3>Обережно зі свічками</h3><p>Не залишайте її без нагляду і тримайте подалі від штор. Ліхтарик безпечніший.</p></div>
+<section class="card" id="karta"><h2><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Карта</h2><div id="map"></div><button class="act" id="locate">Де я на карті</button><div id="mapnote">Завантаження</div><div class="legend"><span><b></b>світло є</span><span><b class="wait"></b>можливе відключення</span><span><b class="off"></b>світла немає</span><span><b class="both"></b>кілька черг</span><span><b class="none"></b>черга невідома</span></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<section class="card" id="adresa"><h2><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Знайти чергу за адресою</h2><input id="street" placeholder="Вулиця і номер, напр. Ушакова 46" aria-label="Назва вулиці"><div id="hits"></div></section>
+<div class="pic right"><img src="bulb.jpg" alt="Лампочка, що світиться" loading="lazy" decoding="async"><h3>Світло увімкнули?</h3><p>Не вмикайте все одразу. Спершу зарядка, потім бойлер і пралка по черзі.</p></div>
+<section class="card" id="phones"><h2><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>Гарячі лінії</h2><div class="label">Екстрені служби</div><a class="num" href="tel:112"><span>Єдиний номер</span><b>112</b></a><a class="num" href="tel:101"><span>Пожежна, рятувальники</span><b>101</b></a><a class="num" href="tel:102"><span>Поліція</span><b>102</b></a><a class="num" href="tel:103"><span>Швидка допомога</span><b>103</b></a><a class="num" href="tel:104"><span>Газова служба</span><b>104</b></a><div class="label sep">Херсонобленерго</div><a class="num" href="tel:0800500629"><span>Кол-центр</span><b>0800 500 629</b></a><a class="num" href="tel:+380552480620"><span>Кол-центр, Херсон</span><b>0552 48 06 20</b></a><p class="joke2">Дзвонити марно, але номери залишимо.</p><div class="src">Номери обленерго: <a href="https://ksoe.com.ua/consumers/callcenter/">ksoe.com.ua</a></div></section>
+<section class="card" id="help"><details><summary><h2><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>Пункти незламності</h2></summary><p>З міркувань безпеки їх не показують на карті в «Дії». Де найближчий пункт, скажуть телефоном:</p>
+<a class="tel" href="tel:0800101102"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>0800 101 102</a><a class="tel" href="tel:0800330951"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>0800 330 951</a>
+<p>За цими ж номерами повідомляють, якщо пункт зачинений.</p><div class="src">За даними МВА, <a href="https://vgoru.org/novini/u-xersoni-praciuje-26-punktiv-nezlamnosti-kontakti">«Вгору», квітень 2026</a></div></details></section>
+<div class="pic left"><img class="photo" src="gen.jpg" alt="Бензиновий генератор" loading="lazy" decoding="async"><h3>Генератор тільки надворі</h3><p>Ні в кімнаті, ні в коридорі, ні на балконі: чадний газ не має запаху.</p></div>
+<section class="card" id="news"><h2><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Повідомлення</h2><div id="feed"></div></section>
+<style>.now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.now b{font:500 40px/1.1 "Source Serif 4",Georgia,serif}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);margin-top:14px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px 2px;font-variant-numeric:tabular-nums;text-align:center}
+.wd+.wd{border-left:1px solid var(--line)}.wd span{color:var(--mute);font-size:13px}.wd b{font-weight:600}
+.wx{width:44px;height:44px;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5;overflow:visible}.now .wx{width:84px;height:84px;align-self:center}
+.wx .sun{fill:#ffd45c;stroke:#d69a16}.wx .rays{stroke:#d69a16;transform-origin:center;transform-box:view-box;animation:turn 24s linear infinite}
+.wx .cloud{fill:var(--soft);stroke:var(--mute)}.wx .rain{stroke:var(--accent);animation:fall 1.3s linear infinite}
+.wx .snow{stroke:var(--accent);stroke-width:4;animation:fall 2.6s linear infinite}.wx .fog{stroke:var(--mute)}.wx .bolt{fill:#ffd45c;stroke:#d69a16}
+@keyframes turn{to{transform:rotate(360deg)}}@keyframes fall{from{transform:translateY(-3px);opacity:0}30%{opacity:1}to{transform:translateY(5px);opacity:0}}.src{font-size:12px;color:var(--mute);margin-top:8px}.src a{color:inherit}</style>
+<section class="card" id="pogoda"><details><summary><h2><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Погода в Херсоні</h2></summary><div id="weather">Завантаження</div><div class="src">Дані: <a href="https://open-meteo.com/">Open-Meteo</a></div></details></section>
+<style>.ic{width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:.4em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:static}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--line);background:var(--card);font-size:13px}
+nav .ic{width:26px;height:26px;margin:0;color:var(--accent)}
+@media (min-width:560px){nav{grid-template-columns:repeat(6,minmax(0,1fr));position:sticky}}
+section[id]{scroll-margin-top:90px}
+#bigfont{margin:12px 0 0;font-size:15px;padding:10px 16px}#bigfont b{font-size:19px;margin-right:6px}
+.row.on strong::before,.status.on .big::before{content:"✓ ";font-weight:700}
+.row.off strong::before,.status.off .big::before{content:"✕ ";font-weight:700}
+.row.maybe strong::before,.status.maybe .big::before{content:"! ";font-weight:800}
+/* великий шрифт: карту й 3D не масштабуємо, щоб не збивались натискання */
+.bigfont main>:not(#karta):not(.about),.bigfont .about>:not(#city),.bigfont #karta>:not(#map){zoom:1.25}
+.bigfont nav{grid-template-columns:repeat(2,minmax(0,1fr));position:static}
+.bigfont .days{grid-template-columns:repeat(3,minmax(0,1fr))}.bigfont .wd:nth-child(n+4){display:none}
+.bigfont .row{grid-template-columns:24px 1fr;row-gap:2px}.bigfont .row>span{grid-column:2}
+.bigfont .joke{padding-right:16px;display:flex;flex-direction:column}.bigfont .joke img{order:1}.bigfont .joke img{position:relative;width:calc(100% + 32px);height:auto;margin:8px -16px -26px;display:block;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}</style>
+<script>
+// герб: свій файл gerb.svg, а якщо його немає, то з Вікіпедії
+{const g=document.getElementById('gerb'),next=['commons.wikimedia.org','uk.wikipedia.org'].map(h=>`https://${h}/wiki/Special:FilePath/Coat_of_arms_of_Kherson.svg`);
+const step=()=>{const u=next.shift();if(u)g.src=u;else g.hidden=true};
+g.onerror=step;if(g.complete&&!g.naturalWidth)step()}
+</script>
+<style>.num{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line);color:var(--text);text-decoration:none}
+.num b{font-size:19px;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.label.sep{margin-top:18px}.joke2{font-style:italic;color:var(--mute);margin-top:8px}</style>
+<footer>Неофіційний сайт. Показує графік і опубліковані повідомлення, а не фактичну наявність світла.<span id="statsnote" hidden> Сайт рахує відвідування анонімно: випадковий номер браузера, без імені й адреси.</span></footer>
+<style>body{padding-top:20px}#gerb{object-fit:contain;flex:none}#gerb[hidden]{display:none}header h1{display:flex;align-items:center;gap:8px;font-size:34px}
+.card{box-shadow:0 1px 3px #0000000f}
+.queues button{font-size:18px;padding:11px 0}
+.status{transition:background .4s,border-color .4s;padding:24px 20px}
+.status.on{background:linear-gradient(135deg,#ffd45c26,var(--card) 62%);border-color:#d69a1666}
+.status.off{background:var(--soft);border-color:var(--mute)}
+.status.maybe{background:linear-gradient(135deg,#c29a3a1c,var(--card) 62%)}
+#share{margin:10px 0 0}
+.note{border:1px solid #c29a3a;background:#c29a3a1f;border-radius:14px;padding:14px 16px;font-weight:600}
+.note[hidden]{display:none}.note .ic{width:1.6em;height:1.6em}
+.week{display:grid;grid-template-columns:5.5em 1fr 4em;gap:10px;align-items:center;padding:6px 0;font-variant-numeric:tabular-nums}
+.week i{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.week i b{display:block;height:100%;background:var(--accent);border-radius:6px}
+.week span:last-child{text-align:right}
+.tel{display:flex;align-items:center;justify-content:center;margin:10px 0;padding:14px;border-radius:12px;background:var(--tint);color:var(--accent);font-size:22px;font-weight:600;text-decoration:none}
+footer{font-size:12px;color:var(--mute);text-align:center;padding:4px 8px 12px}
+nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav a{font-size:12px}
+@media (min-width:560px){nav{grid-template-columns:repeat(8,minmax(0,1fr))}nav a{font-size:11px}}
+.bigfont nav{grid-template-columns:repeat(2,minmax(0,1fr))}.bigfont nav a{font-size:13px}</style>
+<style>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}summary h2{margin:0}summary::after{content:"+";font-size:26px;color:var(--accent);line-height:1}
+details[open] summary::after{content:"−"}details[open] summary{margin-bottom:14px}
+header .act{margin:12px 6px 0 0}
+.simple main>:not(header):not(#alarm):not(#alarmtel):not(#stale):not(#mine):not(#status):not(#charge):not(footer):not(style):not(script),.simple header p,.simple .demo,.simple #snow{display:none!important}
+.simple .status{flex-direction:column;text-align:center;padding:32px 20px}.simple .status .bulb{width:120px;height:160px}.simple .big{font-size:34px}.simple .sub{font-size:18px}
+#sheet{display:none}
+@media print{body{background:#fff;color:#000;padding:0}body>*{display:none!important}body>#sheet{display:block!important;font-size:18px}
+#sheet h1{font-size:30px}#sheet table{width:100%;border-collapse:collapse;margin:16px 0}#sheet td{border:2px solid #000;padding:12px 16px;font-size:22px}
+#sheet tr.cut td{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style>
+<style>#app{position:relative;background:var(--tint)}#app h2{padding-right:32px;margin-bottom:6px}#app p{color:var(--mute);margin-bottom:6px}
+#appclose{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
+#app details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}#app summary{font-weight:600;font-size:17px}#app details[open] summary{margin-bottom:8px}
+#app ol{padding-left:22px}#app li{margin:6px 0}.ph{width:22px;height:32px;vertical-align:-9px;margin-right:10px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#app[hidden]{display:none}</style>
+<style>.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.actions .act{margin:0;padding:10px 14px}.simple .actions{justify-content:center}
+.act{transition:transform .12s,background .2s}.act:active,nav a:active,.tel:active,.queues button:active{transform:scale(.95)}
+summary{min-height:44px;margin:0;padding:6px 8px;border-radius:12px;transition:background .2s,transform .12s;-webkit-tap-highlight-color:transparent;user-select:none}
+summary:hover{background:var(--tint)}summary:active{transform:scale(.98)}summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}details{overflow:hidden}
+details[open] summary{margin-bottom:0}details>summary+*{margin-top:12px}#app summary:hover{background:var(--card)}
+/* плюс у кружку, при відкритті стає мінусом */
+summary::after,details[open] summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;background-color:var(--tint);
+background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--accent),var(--accent));background-position:center;background-repeat:no-repeat;background-size:14px 2px,2px 14px;transition:background-size .3s,transform .3s,background-color .3s}
+details.open summary::after{background-size:14px 2px,2px 0;transform:rotate(180deg);background-color:var(--card);box-shadow:0 0 0 1px var(--line)}
+#app summary::after{background-color:var(--card)}details>:not(summary){transition:opacity .3s}details:not(.open)>:not(summary){opacity:0}</style>
+<style>/* телефон: без прямокутної підсвітки, виділення тексту і «залиплого» наведення */
+*{-webkit-tap-highlight-color:transparent}
+button,a.tel,a.num,nav a,summary,.row,canvas,.queues,.status .bulb{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,a,summary{touch-action:manipulation}
+nav a{border-radius:12px}.num{border-radius:10px}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (hover:none){
+.row:hover:not([aria-pressed=true]),summary:hover,#app summary:hover{background:none}
+nav a:hover{background:var(--card)}#flake:hover{transform:none}
+.row:active,.row[aria-pressed=true]:active,summary:active,.num:active{background:var(--tint)}#app summary:active{background:var(--card)}}
+.row{border-radius:10px}</style>
+<style>.pic{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:linear-gradient(150deg,#2f3a4b,#202124 62%);color:#f4f2ec;min-height:230px;padding:22px 18px 30px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.pic.left{padding-left:44%}.pic.right{padding-right:44%}
+.pic img{position:absolute;top:0;bottom:0;height:100%;width:54%;object-fit:cover;mix-blend-mode:lighten;z-index:-1}
+.pic.left img{left:0;-webkit-mask-image:linear-gradient(270deg,transparent,#000 55%);mask-image:linear-gradient(270deg,transparent,#000 55%)}
+.pic.right img{right:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+.pic h3{font:500 20px/1.25 "Source Serif 4",Georgia,serif;margin-bottom:8px}.pic p{font-size:14px}
+.pic .credit{position:absolute;bottom:6px;font-size:11px;color:#a9a79e;text-decoration:none}.pic.left .credit{right:12px}.pic.right .credit{left:18px}
+.bigfont .pic.left,.bigfont .pic.right{padding:18px 16px 30px}.bigfont .pic img{position:relative;order:-1;width:calc(100% + 32px);height:180px;margin:-18px -16px 10px;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}</style>
+<style>#themebtn{position:absolute;top:-6px;right:48px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;display:grid;place-items:center}
+header .demo{margin-right:96px}#themebtn .sun,html[data-theme=dark] #themebtn .moon{display:none}html[data-theme=dark] #themebtn .sun{display:inline}
+#table{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#table .row{grid-template-columns:24px minmax(0,1fr);gap:2px 10px;align-content:start;padding:10px;border:1px solid var(--line);border-radius:12px}
+#table .row .bulb{grid-row:span 2;align-self:center}#table .row>span{grid-column:2;font-size:13px;line-height:1.35}#table .row b{font-size:14px}
+#table .row strong{font-size:15px}#table .row[aria-pressed=true]{border-color:var(--accent);background:var(--tint)}#table .row.off{background:var(--soft)}
+.bigfont #table{grid-template-columns:1fr}
+footer a{color:inherit}
+.pic img.photo{mix-blend-mode:normal}
+</style>
+<style>
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+section[id],#mine{scroll-margin-top:16px}
+nav,.bigfont nav{position:fixed;z-index:1200;left:0;right:0;margin:0 auto;top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(540px,calc(100% - 16px));display:flex;gap:0;padding:6px;overflow-x:auto;scrollbar-width:none;zoom:1;
+background:color-mix(in srgb,var(--card) 58%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px #0004}
+nav a,.bigfont nav a{position:relative;z-index:1;flex:1 0 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;background:none;border:0;border-radius:16px;font-size:10.5px;color:var(--mute);transition:color .25s,transform .12s}
+.bigfont nav a{flex:0 0 auto;min-width:74px;font-size:13px}
+nav .ic{width:23px;height:23px;margin:0;color:inherit}
+nav a.here{color:var(--accent);font-weight:600}
+nav a:hover{background:none}
+#navpill{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:16px;background:var(--tint);transition:transform .35s cubic-bezier(.3,.8,.3,1),width .35s}
+.flash{box-shadow:0 0 0 3px var(--accent),0 0 26px #4a6d96aa!important;border-radius:16px}
+.card,#mine{transition:box-shadow .25s,background .4s,border-color .4s}
+#alarm{display:block;background:#b3261e;color:#fff;border-radius:16px 16px 0 0;padding:16px 18px 10px;text-decoration:none;margin-bottom:-16px}
+#alarm b{display:block;font-size:17px;margin-bottom:4px}
+#alarmtel{display:flex;flex-wrap:wrap;gap:8px;background:#b3261e;border-radius:0 0 16px 16px;padding:0 18px 16px}
+#alarmtel a{flex:1 1 140px;text-align:center;background:#fff;color:#8c1d17;font-weight:600;font-size:18px;border-radius:10px;padding:10px;text-decoration:none}
+#alarm[hidden],#alarmtel[hidden]{display:none}
+@media print{nav{display:none}}
+</style>
+</main>
+<div id="sheet"></div>
+<script>
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+let busy=false;
+let q=0;try{q=+localStorage.getItem('queue')||0}catch(e){}
+const asked=+new URLSearchParams(location.search).get('q');if(asked>=1&&asked<=6)q=asked;
+if(!(q>=0&&q<=6))q=0;
+// Години за графіком екстрених відключень
+const isOff=(queue,slot)=>slot%3===(queue-1)%3;
+let data={posts:[]},addr=[];
+const dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv'}),hmFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const day=add=>dayFmt.format(Date.now()+add*864e5);
+const told=(queue,hour,date)=>data.posts.map(p=>p.outage).find(o=>o&&o.date===date&&o.queues.includes(queue)&&hour>=o.from&&hour<o.to);
+const clock=()=>{const p=hmFmt.format(new Date()).split(':');return +p[0]*60+ +p[1]};
+for(let n=1;n<=6;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>pick(n);$('queues').append(b)}
+const cells=[];
+for(let s=0;s<8;s++){const c=document.createElement('i');c.style.animationDelay=s*.05+'s';$('bar').insertBefore(c,$('now'));cells.push(c);const h=document.createElement('span');h.textContent=pad(s*3);$('hours').append(h)}
+function pick(n){q=n;try{localStorage.setItem('queue',n)}catch(e){}render(true)}
+const left=x=>$('left').textContent=`Залишилось ${x>59?Math.floor(x/60)+' год ':''}${x%60} хв`;
+function state(n,m){
+  const slot=Math.floor(m/180),now=told(n,Math.floor(m/60),day(0));
+  if(now)return{kind:'off',title:'Зараз світла немає',text:`Увімкнуть о ${pad(now.to%24)}:00`,left:now.to*60-m};
+  if(isOff(n,slot))return{kind:'maybe',title:'Зараз можливе відключення',text:`За графіком до ${pad((slot+1)*3%24)}:00, повідомлень поки немає`};
+  let next=slot+1;
+  while(!isOff(n,next%8)&&!told(n,next%8*3,day(next>7?1:0)))next++;
+  const sure=told(n,next%8*3,day(next>7?1:0)),at=pad(next*3%24)+':00';
+  return{kind:'on',title:'Зараз світло є',text:sure?`Вимкнення о ${at}`:`Можливо вимкнення о ${at}, повідомлень поки немає`,left:next*180-m};
+}
+const rows=[1,2,3,4,5,6].map(n=>{const b=document.createElement('button');b.innerHTML=`<svg class="bulb" viewBox="0 0 48 64" aria-hidden="true"><use href="#bulb"/></svg><b>Черга ${n}</b><span><strong></strong><i></i></span>`;b.onclick=()=>pick(n);$('table').append(b);return b});
+function table(m){rows.forEach((b,i)=>{const st=state(i+1,m);if(!b.classList.contains(st.kind))b.className='row '+st.kind;b.setAttribute('aria-pressed',q===i+1);
+  b.querySelector('strong').textContent={on:'Є світло',off:'Немає',maybe:'Під питанням'}[st.kind];
+  b.querySelector('i').textContent=(st.kind==='off'?'з ':'до ')+(st.text.match(/\d\d:\d\d/)||[''])[0];
+  b.title=st.text})}
+let houses=[],map;
+// стан кожної черги рахуємо один раз, а не для кожного будинку
+function paint(list=houses){
+  if(!list.length)return;
+  const m=clock(),now=[1,2,3,4,5,6].map(n=>state(n,m).kind),color={on:'#6f9bd1',maybe:'#c29a3a',off:'#0d0d0c'};
+  for(const h of list){
+    if(!h.subs.length)continue;
+    const first=now[h.subs[0][0]-1],c=h.subs.every(x=>now[x[0]-1]===first)?color[first]:'#8b6bb0';
+    if(h.c!==c){h.c=c;h.layer.setStyle({color:c===color.off?'#8a877f':c,fillColor:c})}
+  }
+}
+function districts(places){
+  const group=L.layerGroup();
+  for(const [name,lat,lon] of places||[]){
+    if(!name)continue;
+    const el=document.createElement('span');el.textContent=name;
+    L.marker([lat,lon],{interactive:false,icon:L.divIcon({className:'dname',html:el,iconSize:[0,0]})}).addTo(group);
+  }
+  const show=()=>map.getZoom()<17?group.addTo(map):group.remove();
+  map.on('zoomend',show);show();
+}
+// будинки додаємо порціями, щоб сторінка не зависала
+async function addHouses(list){
+  for(let i=0;i<list.length;i+=1500){
+    const part=list.slice(i,i+1500).map(([name,subs,shape])=>{
+      const layer=L.polygon(shape,{smoothFactor:2,weight:1,fillOpacity:.7,color:'#55524b',fillColor:'#3c3a35'}).addTo(map);
+      layer.bindPopup(()=>{const d=document.createElement('div');d.textContent=`${name||'Адреса не вказана'}. `+(subs.map(x=>`Черга ${x}: ${state(+x[0],clock()).title.toLowerCase()}`).join('; ')||'Черга невідома');return d});
+      return{name,subs,layer};
+    });
+    houses=houses.concat(part);paint(part);
+    await new Promise(r=>setTimeout(r));
+  }
+}
+async function feed(){
+  const res=await fetch('map.json');if(!res.ok)throw 0;
+  const got=await res.json();
+  districts(got.places);
+  await addHouses(got.houses);
+}
+async function loadMap(){
+  if(!window.L){$('mapnote').textContent='Бібліотека карти не завантажилась';return}
+  map=L.map('map',{preferCanvas:true,renderer:L.canvas({padding:.3,tolerance:0}),scrollWheelZoom:false}).setView([46.645,32.61],14);
+  basemap();
+  try{
+    await feed();
+    $('mapnote').textContent='Колір показує графік і повідомлення, а не фактичну наявність світла.';
+  }catch(e){$('mapnote').textContent='Будинки з’являться після запуску сайту на GitHub. У цьому перегляді карта не працює.'}
+}
+function basemap(){
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+}
+function render(changed){
+  const m=clock(),slot=Math.floor(m/180),off=isOff(q,slot);
+  [...$('queues').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i===q-1));
+  $('pill').style.transform=`translateX(${(q-1)*100}%)`;
+  $('pill').style.opacity=q?1:0;
+  const today=day(0),shown=day(shift),st=q?state(q,m):null;
+  const kind=st?st.kind:'none',card=$('status');if(!card.classList.contains(kind))card.className='card status '+kind;
+  $('big').textContent=st?st.title:'Оберіть свою чергу';
+  $('sub').textContent=st?st.text:'Тоді покажемо, чи є у вас зараз світло';
+  $('left').textContent='';
+  if(st&&st.left)left(st.left);
+  table(m);paint();$('bar').closest('section').hidden=!q;
+  const soon=st&&st.kind==='on'&&st.left<=60;
+  $('charge').hidden=!soon;
+  if(soon)$('charge').querySelector('span').textContent=`Через ${st.left} хв можуть вимкнути світло. Зарядіть телефон і павербанк.`;
+  stale();
+  $('share').hidden=!q;$('print').hidden=!q;
+  if(changed){const t=$('stext');t.classList.remove('swap');void t.offsetWidth;t.classList.add('swap')}
+  cells.forEach((c,s)=>{const sure=q&&told(q,s*3,shown);c.classList.toggle('no',!!sure);c.classList.toggle('maybe',!q||(!sure&&isOff(q,s)))});
+  $('now').style.left=m/1440*100+'%';$('now').hidden=!!shift;
+  document.querySelector('.demo').hidden=!!data.checked;
+  const feed=$('feed');feed.textContent='';
+  const recent=data.posts.filter(fresh).slice(-6).reverse();
+  const bad=accident();$('alarm').hidden=$('alarmtel').hidden=!bad;if(bad)$('alarm').href=bad.url;
+  for(const p of recent){
+    const d=document.createElement('div');d.className='msg';
+    const t=document.createElement('time');t.textContent=new Date(p.posted).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',dateStyle:'short',timeStyle:'short'});
+    const x=document.createElement('p');x.textContent=p.text;
+    const l=document.createElement('a');l.href=p.url;l.textContent='Відкрити в Telegram';
+    d.append(t,x,l);feed.append(d);
+  }
+  if(!recent.length)feed.textContent='Свіжих повідомлень про світло поки немає';
+}
+// тема повідомлень; однакові правила в update.py та в застосунку
+const TOPIC=/електр(?!онн|ичк|омоб|осамок)|знеструм|обленерго|енергетик|енергосист|енерговуз|енергопостач|підстанц|блекаут|напруг[аиу] в мереж|(без|немає|нема|дали|зникло|вимкнули|увімкнули) світла|світл[ао] (немає|нема|дали|є|зникло|вимкнули|увімкнули|повернули|буде|не буде)|графік[а-яіїєґ]* (відключен|вимкнен)/;
+const DAMAGE=/аварі|пошкод|обрив|поломк|несправн|знеструм|блекаут|обстріл|удар|влучанн|без (світла|електро)/;
+const RESTORED=/(?<!не )(?<!частково )(відновили|відновлено|заживили|заживлено|повернули світло|світло повернули)/;
+const low=p=>p.text.toLowerCase();
+function fresh(p){
+  if(!TOPIC.test(low(p)))return false;
+  const o=p.outage,m=clock();
+  if(o)return o.date>day(0)||(o.date===day(0)&&o.to*60>m);
+  return Date.now()-new Date(p.posted)<864e5;
+}
+// табличка тримається 12 годин або до повідомлення, що все відновили
+function accident(){
+  let found=null;
+  for(const p of data.posts){
+    const t=low(p);
+    if(!TOPIC.test(t)||Date.now()-new Date(p.posted)>432e5)continue;
+    if(RESTORED.test(t)&&!/частково/.test(t))found=null;else if(DAMAGE.test(t))found=p;
+  }
+  return found;
+}
+let shift=0,me;
+for(const n of [0,1])$('d'+n).onclick=()=>{shift=n;$('d0').setAttribute('aria-pressed',!n);$('d1').setAttribute('aria-pressed',!!n);render()};
+$('locate').onclick=()=>{
+  if(!map)return;
+  const b=$('locate');b.textContent='Шукаємо...';
+  map.off('locationfound locationerror');
+  map.on('locationfound',e=>{me?.remove();me=L.circleMarker(e.latlng,{radius:8,color:'#fff',weight:3,fillColor:'#d93025',fillOpacity:1}).addTo(map);map.setView(e.latlng,17);b.textContent='Де я на карті'});
+  map.on('locationerror',()=>b.textContent='Не вдалося визначити місце');
+  map.locate({enableHighAccuracy:true});
+};
+let turn=.6,spinV=0,touched=false,drag=null,seen=true,dirty=true,hits=[],drawn=0;
+const city=$('city'),ctx=city.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let kinds={};
+function drawCity(now){
+  const w=city.clientWidth,h=city.clientHeight,k=Math.min(devicePixelRatio||1,2);
+  if(city.width!==Math.round(w*k)){city.width=Math.round(w*k);city.height=Math.round(h*k)}
+  ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,w,h);
+  if(!paintCache){const css=getComputedStyle(document.documentElement);paintCache=Object.fromEntries(['--line','--soft','--mute','--card','--accent','--tint','--text'].map(n=>[n,css.getPropertyValue(n).trim()]))}
+  const v=n=>paintCache[n];
+  const c=Math.cos(turn),sn=Math.sin(turn),pc=Math.cos(.52),ps=Math.sin(.52),R=3.75,U=Math.min(w/(2*R+.9),h/5.8),D=30;
+  // поворот, нахил камери і перспектива
+  const P=(x,y,z)=>{const rx=x*c-z*sn,rz=x*sn+z*c,d=rz*pc+(y-.8)*ps,f=D/(D-d)*U;return[w/2+rx*f,h/2-U*.5+(rz*ps-(y-.8)*pc)*f]};
+  const depth=(x,z)=>x*sn+z*c;
+  const poly=(pts,fill,stroke)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}};
+  const front=p=>(p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[1][1]-p[0][1])*(p[2][0]-p[0][0])<0;
+  const shade=(pts,a)=>{ctx.globalAlpha=a;poly(pts,'#000');ctx.globalAlpha=1};
+  const box=(x,z,rx,rz,y0,y1)=>[[[-rx,rz],[rx,rz],0,1],[[rx,rz],[rx,-rz],1,0],[[rx,-rz],[-rx,-rz],0,-1],[[-rx,-rz],[-rx,rz],-1,0]]
+    .map(([a,b,nx,nz])=>({a:[x+a[0],z+a[1]],b:[x+b[0],z+b[1]],light:Math.max(0,depth(nx,nz)),pts:[P(x+a[0],y0,z+a[1]),P(x+b[0],y0,z+b[1]),P(x+b[0],y1,z+b[1]),P(x+a[0],y1,z+a[1])]})).filter(f=>front(f.pts));
+  // круглий острів з дорогою: силует не стрибає під час обертання
+  const circle=(y,rad)=>Array.from({length:64},(_,i)=>P(Math.cos(i*Math.PI/32)*rad,y,Math.sin(i*Math.PI/32)*rad));
+  const under=P(0,-.5,0);ctx.save();ctx.translate(under[0],under[1]+6);ctx.scale(1,.46);
+  const sh=ctx.createRadialGradient(0,0,0,0,0,R*U*1.12);sh.addColorStop(.6,'#0004');sh.addColorStop(1,'#0000');ctx.fillStyle=sh;ctx.beginPath();ctx.arc(0,0,R*U*1.12,0,7);ctx.fill();ctx.restore();
+  poly(circle(-.32,R),v('--line'));shade(circle(-.32,R),.18);
+  for(let i=0;i<64;i++){const p0=i*Math.PI/32,p1=(i+1)*Math.PI/32,a0=[Math.cos(p0)*R,Math.sin(p0)*R],a1=[Math.cos(p1)*R,Math.sin(p1)*R];
+    if(depth((a0[0]+a1[0])/2,(a0[1]+a1[1])/2)<0)continue;
+    const side=[P(a0[0],-.32,a0[1]),P(a1[0],-.32,a1[1]),P(a1[0],0,a1[1]),P(a0[0],0,a0[1])];poly(side,v('--line'));shade(side,.1)}
+  poly(circle(0,R),ny?'#dfe7f0':v('--soft'),v('--line'));
+  const edge=Math.sqrt(R*R-.35*.35);
+  poly([P(-edge,0,-.35),P(edge,0,-.35),P(edge,0,.35),P(-edge,0,.35)],'#6f6d66');
+  for(let x=-3.3;x<3;x+=.8)poly([P(x,0,-.03),P(x+.4,0,-.03),P(x+.4,0,.03),P(x,0,.03)],'#e8e5da');
+  const m=clock();
+  if(kinds.at!==m+'/'+data.posts.length)kinds={at:m+'/'+data.posts.length,list:[1,2,3,4,5,6].map(n=>state(n,m).kind)};
+  const items=[1,2,3,4,5,6].map(n=>({n,x:((n-1)%3-1)*2,z:n>3?1.4:-1.4,h:[1.6,2.2,1.35,1.9,1.45,2.3][n-1]}));
+  items.push({tree:1,x:-3.05,z:.8},{tree:1,x:3.05,z:-.8},{tree:1,x:-1.05,z:.65},{tree:1,x:1.05,z:-.65});
+  items.sort((a,b)=>depth(a.x,a.z)-depth(b.x,b.z));
+  hits=[];
+  for(const b of items){
+    if(b.tree)continue;
+    const g=P(b.x,0,b.z),lit=kinds.list[b.n-1]==='on',G=U*1.35;
+    ctx.save();ctx.translate(g[0],g[1]);ctx.scale(1,.55);
+    const gr=ctx.createRadialGradient(0,0,0,0,0,G);gr.addColorStop(0,lit?'#ffc52f66':'#0003');gr.addColorStop(1,lit?'#ffc52f00':'#0000');
+    ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,G,0,7);ctx.fill();ctx.restore();
+  }
+  for(const b of items){
+    if(b.tree){
+      for(const f of box(b.x,b.z,.06,.06,0,.2))poly(f.pts,'#6b4a2f');
+      const N=14,step=Math.PI*2/N;
+      for(const [y,rad,tall] of [[.15,.38,.44],[.4,.3,.42],[.65,.22,.4]]){
+        const tip=P(b.x,y+tall,b.z),at=i=>P(b.x+Math.cos(i*step)*rad,y,b.z+Math.sin(i*step)*rad);
+        const faces=Array.from({length:N},(_,i)=>({i,nx:Math.cos((i+.5)*step),nz:Math.sin((i+.5)*step)})).sort((p,q)=>depth(p.nx,p.nz)-depth(q.nx,q.nz));
+        for(const f of faces){const lit=Math.max(0,depth(f.nx,f.nz)*.55+(f.nx*c-f.nz*sn)*-.45),color=`hsl(143 34% ${21+lit*24}%)`;poly([at(f.i),at(f.i+1),tip],color,color)}
+        if(ny)for(const [angle,up,col] of [[.3,.2,'#d9584a'],[2.4,.35,'#ffd45c'],[4.5,.15,'#85aad4']]){
+          const ox=Math.cos(angle+y*5),oz=Math.sin(angle+y*5);if(depth(ox,oz)<0)continue;
+          const q2=P(b.x+ox*rad*(1-up),y+tall*up,b.z+oz*rad*(1-up));ctx.fillStyle=col;ctx.beginPath();ctx.arc(q2[0],q2[1],2.4,0,7);ctx.fill()}
+      }
+      if(ny){const s=P(b.x,1.07,b.z);ctx.fillStyle='#ffd45c';ctx.beginPath();ctx.arc(s[0],s[1],3.5,0,7);ctx.fill()}
+      continue;
+    }
+    const kind=kinds.list[b.n-1],lit=kind==='on',lamp={on:'#ffd45c',maybe:'#a98a3c',off:'#3d3c38'}[kind],r=.62,all=[];
+    for(const f of box(b.x,b.z,r,r,0,b.h)){
+      all.push(...f.pts);poly(f.pts,v('--card'),v('--mute'));shade(f.pts,(1-f.light)*.32);
+      const at=(t,y)=>P(f.a[0]+(f.b[0]-f.a[0])*t,y,f.a[1]+(f.b[1]-f.a[1])*t);
+      for(let y=.3;y+.25<b.h;y+=.46)for(const t of [.14,.58]){
+        poly([at(t,y),at(t+.28,y),at(t+.28,y+.27),at(t,y+.27)],lamp,'#57554f');
+        if(lit)poly([at(t,y),at(t+.13,y),at(t+.13,y+.27),at(t,y+.27)],'#ffe79a');
+      }
+    }
+    const lid=y=>{const o=r+.05;return[P(b.x-o,y,b.z+o),P(b.x+o,y,b.z+o),P(b.x+o,y,b.z-o),P(b.x-o,y,b.z-o)]};
+    for(const f of box(b.x,b.z,r+.05,r+.05,b.h,b.h+.12)){poly(f.pts,v('--line'),v('--mute'));all.push(...f.pts)}
+    const roof=lid(b.h+.12);all.push(...roof);
+    poly(roof,q===b.n?v('--accent'):ny?'#fff':v('--tint'),v('--mute'));
+    const top=P(b.x,b.h+.12,b.z);ctx.fillStyle=q===b.n?'#fff':ny?'#141413':v('--text');ctx.font='600 15px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.n,top[0],top[1]);
+    const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+    hits.unshift({n:b.n,x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)});
+  }
+}
+city.onpointerdown=e=>{touched=true;spinV=0;drag={x:e.clientX,from:e.clientX};city.setPointerCapture(e.pointerId)};
+city.onpointermove=e=>{if(!drag)return;spinV=(e.clientX-drag.x)*.01;turn+=spinV;drag.x=e.clientX;dirty=true};
+city.onpointerup=e=>{if(drag&&Math.abs(e.clientX-drag.from)<6){spinV=0;const box=city.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top,hit=hits.find(h=>x>=h.x0&&x<=h.x1&&y>=h.y0&&y<=h.y1);if(hit)pick(hit.n)}drag=null};
+city.onpointercancel=()=>drag=null;
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(city);
+// малюємо лише коли будинки видно і щось змінилося, не частіше 30 разів на секунду
+let second=0,paintCache=null;
+function spin(now){
+  requestAnimationFrame(spin);
+  if(busy||!seen){drawn=now;return}
+  const k=Math.min(now-drawn||16,100)/33;
+  if(!drag){
+    if(Math.abs(spinV)>.001){turn+=spinV*k;spinV*=Math.pow(.9,k);dirty=true}
+    else if(!touched&&!calm){turn+=.006*k;dirty=true}
+  }
+  if(dirty){dirty=false;drawCity()}
+    else if(now-second>1000){second=now;drawCity()}
+  drawn=now;
+}
+const [yy,mm,dd]=day(0).split('-').map(Number);
+$('wish').textContent=`З Новим ${mm===12?yy+1:yy} роком!`;
+const xmas=(mm===12&&dd>=15)||(mm===1&&dd<=14);
+let ny=xmas;try{const v=localStorage.getItem('newyear');if(v!==null)ny=v==='1'}catch(e){}
+function theme(){document.body.classList.toggle('newyear',ny);$('flake').setAttribute('aria-pressed',ny);dirty=true;if(ny)fall()}
+let wire='<path d="M0 4';for(let i=0;i<8;i++)wire+=`q37.5 26 75 0`;wire+='" fill="none" stroke="currentColor" stroke-opacity=".45"/>';
+for(let i=0;i<8;i++)for(const [t,k] of [[.25,0],[.5,1],[.75,2]]){const x=i*75+75*t,y=4+52*t*(1-t);wire+=`<circle cx="${x}" cy="${y+5}" r="4.5" fill="${['#ffd45c','#d9584a','#4a9d6e','#4a6d96'][(i*3+k)%4]}" style="animation-delay:-${(i*3+k)%4*.6}s"/>`}
+$('garland').innerHTML=wire;
+const flakes=Array.from({length:40},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5,v:.3+Math.random()*.7,p:Math.random()*6}));
+const snow=$('snow'),sx=snow.getContext('2d');
+let snowing=false,flakeTime=0;
+// сніг зупиняється, коли тему вимкнено; 30 кадрів на секунду
+function fall(){
+  if(snowing||calm)return;
+  snowing=true;
+  const step=now=>{
+    if(!ny){snowing=false;return}
+    requestAnimationFrame(step);
+    if(busy||now-flakeTime<33)return;
+    flakeTime=now;
+    const w=innerWidth,h=innerHeight;if(snow.width!==w||snow.height!==h){snow.width=w;snow.height=h}
+    sx.clearRect(0,0,w,h);
+    sx.fillStyle=document.documentElement.dataset.theme==='dark'?'#ffffffb0':'#8fa9c8a0';
+    for(const f of flakes){f.y+=f.v*2/h;f.p+=.02;if(f.y>1){f.y=-.01;f.x=Math.random()}sx.beginPath();sx.arc(f.x*w+Math.sin(f.p)*12,f.y*h,f.r,0,7);sx.fill()}
+  };
+  requestAnimationFrame(step);
+}
+$('flake').onclick=()=>{ny=!ny;try{localStorage.setItem('newyear',ny?'1':'0')}catch(e){}theme()};
+theme();
+let last=-1;
+const fmt=new Intl.DateTimeFormat('uk-UA',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+let large=false;try{large=localStorage.getItem('bigfont')==='1'}catch(e){}
+function font(){document.body.classList.toggle('bigfont',large);$('bigfont').setAttribute('aria-pressed',large);dirty=true}
+$('bigfont').onclick=()=>{large=!large;try{localStorage.setItem('bigfont',large?'1':'0')}catch(e){}font()};
+font();
+// простий режим: тільки своя черга і відповідь
+let easy=false;try{easy=localStorage.getItem('simple')==='1'}catch(e){}
+function mode(){document.body.classList.toggle('simple',easy);$('simple').setAttribute('aria-pressed',easy);$('simple').textContent=easy?'Повний сайт':'Простий режим';dirty=true}
+$('simple').onclick=()=>{easy=!easy;try{localStorage.setItem('simple',easy?'1':'0')}catch(e){}mode();scrollTo(0,0)};
+mode();
+// листок з графіком своєї черги
+function sheet(){
+  const box=$('sheet');
+  if(!q){box.textContent='Спочатку оберіть свою чергу на сайті.';return}
+  const rows=[0,1,2,3,4,5,6,7].map(n=>`<tr${isOff(q,n)?' class="cut"':''}><td>${pad(n*3)}:00 – ${pad(n*3+3)}:00</td><td>${isOff(q,n)?'можуть вимкнути':'світло за графіком'}</td></tr>`).join('');
+  box.innerHTML=`<h1>Черга ${q}. Графік відключень</h1><p>Херсон, надруковано ${day(0).split('-').reverse().join('.')}</p><table>${rows}</table><p>Це графік екстрених відключень. Фактичні відключення можуть відрізнятися.</p><p>Обленерго: 0800 500 629. Екстрена допомога: 112.</p>`;
+}
+addEventListener('beforeprint',sheet);
+$('print').onclick=()=>{sheet();print()};
+// розкривні блоки: клас open керує видимістю тексту, висота анімується
+function fold(d,open){
+  if(open===d.classList.contains('open'))return;
+  const from=d.offsetHeight;d.getAnimations().forEach(a=>a.cancel());
+  d.classList.toggle('open',open);d.open=true;
+  let to=d.offsetHeight;if(!open){d.open=false;to=d.offsetHeight;d.open=true}
+  d.animate([{height:from+'px'},{height:to+'px'}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:300,easing:'ease'})
+    .onfinish=()=>{if(!d.classList.contains('open'))d.open=false};
+}
+for(const d of document.querySelectorAll('details')){
+  d.classList.toggle('open',d.open);
+  d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();fold(d,!d.classList.contains('open'))});
+}
+// кнопки меню відкривають згорнуті розділи
+for(const a of document.querySelectorAll('nav a'))a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href')+' details');if(d)fold(d,true)});
+function tick(){$('time').textContent=fmt.format(new Date());const m=clock();if(m!==last){last=m;render()}}
+tick();setInterval(tick,1000);
+requestAnimationFrame(spin);
+loadMap();
+// кнопка теми та хрестик на картці застосунку
+$('themebtn').onclick=()=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch(e){}
+  paintCache=null;dirty=true;
+};
+{const card=$('app');let off=false;try{off=localStorage.getItem('noapp')==='1'}catch(e){}
+card.hidden=off||matchMedia('(display-mode:standalone)').matches;
+$('appclose').onclick=()=>{card.hidden=true;try{localStorage.setItem('noapp','1')}catch(e){}}}
+// анонімна статистика: працює, лише якщо у version.json вказана адреса лічильника
+(async()=>{
+  try{
+    const stats=(await(await fetch('version.json?'+Date.now())).json()).stats;
+    if(!/^https:\/\//.test(stats||''))return;
+    let id=localStorage.getItem('visitor');
+    if(!id){id=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('visitor',id)}
+    const send=event=>fetch(stats.replace(/\/$/,'')+'/ping',{method:'POST',keepalive:true,body:JSON.stringify({id,kind:'site',event})}).catch(()=>{});
+    $('statsnote').hidden=false;send('open');
+    setInterval(()=>{if(!document.hidden)send('alive')},18e4);
+    document.querySelector('a[href="svitlo.apk"]').addEventListener('click',()=>send('download'));
+  }catch(e){}
+})();
+// панель знизу: показує, де ви, і підсвічує розділ після переходу
+{const nav=document.querySelector('nav'),links=[...nav.querySelectorAll('a')],mark=document.createElement('i');
+mark.id='navpill';nav.prepend(mark);
+let current,waiting=false,flashing;
+const target=a=>document.querySelector(a.getAttribute('href'));
+const spot=()=>{
+  waiting=false;
+  const seenLinks=links.filter(a=>target(a).offsetHeight).sort((a,b)=>target(a).offsetTop-target(b).offsetTop);
+  let best=seenLinks[0];
+  for(const a of seenLinks)if(target(a).getBoundingClientRect().top<innerHeight*.45)best=a;
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)best=seenLinks.at(-1);
+  if(!best)return;
+  if(best!==current){current?.classList.remove('here');best.classList.add('here');current=best}
+  mark.style.width=best.offsetWidth+'px';mark.style.transform=`translateX(${best.offsetLeft}px)`;
+};
+const later=()=>{if(!waiting){waiting=true;requestAnimationFrame(spot)}};
+addEventListener('scroll',later,{passive:true});addEventListener('resize',later);$('bigfont').addEventListener('click',later);later();
+// чекаємо, поки прокрутка зупиниться, і на пів секунди підсвічуємо
+const flash=el=>{
+  let last=scrollY,still=0,frames=0;
+  cancelAnimationFrame(flashing);
+  const wait=()=>{
+    still=Math.abs(scrollY-last)<1?still+1:0;last=scrollY;
+    if(still<6&&++frames<180){flashing=requestAnimationFrame(wait);return}
+    document.querySelectorAll('.flash').forEach(x=>x.classList.remove('flash'));
+    el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),500);
+  };
+  flashing=requestAnimationFrame(wait);
+};
+for(const a of links)a.addEventListener('click',()=>flash(target(a)));}
+const sky=c=>c===0?'ясно':c<3?'мінлива хмарність':c===3?'хмарно':c<50?'туман':c<60?'мряка':c<70?'дощ':c<80?'сніг':c<83?'злива':c<87?'снігопад':'гроза';
+const deg=t=>(Math.round(t)>0?'+':'')+Math.round(t)+'°';
+function icon(c){
+  const sun=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k}) translate(-24 -24)"><circle class="sun" cx="24" cy="24" r="9"/><path class="rays" d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.5 3.5M34 34l3.5 3.5M10.5 37.5l3.5-3.5M34 14l3.5-3.5"/></g>`;
+  const cloud=y=>`<path class="cloud" transform="translate(0 ${y})" d="M14 34a8 8 0 0 1-1-15.900A11 11 0 0 1 34 17a8.500 8.500 0 0 1 1 17Z"/>`;
+  const drops=(cls,d)=>[15,24,33].map((x,i)=>`<path class="${cls}" style="animation-delay:-${i*.45}s" d="M${x} 36${d}"/>`).join('');
+  let body;
+  if(c===0)body=sun(24,24,1);
+  else if(c<3)body=sun(32,15,.75)+cloud(5);
+  else if(c===3)body=cloud(2);
+  else if(c<50)body=cloud(-5)+'<path class="fog" d="M10 35h28M15 41h24"/>';
+  else if(c>=95)body=cloud(-4)+'<path class="bolt" d="M25 27l-7 10h6l-2 9 9-12h-6l3-7Z"/>';
+  else if(c<70||(c>=80&&c<83))body=cloud(-4)+drops('rain','l-2 6');
+  else body=cloud(-4)+drops('snow','v.100');
+  return `<svg class="wx" viewBox="0 0 48 48" role="img" aria-label="${sky(c)}">${body}</svg>`;
+}
+async function weather(){
+  try{
+    const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=46.635&longitude=32.617&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&wind_speed_unit=ms&timezone=Europe%2FKyiv&forecast_days=5');
+    if(!res.ok)throw 0;
+    const {current:c,daily:d}=await res.json(),box=$('weather');
+    box.innerHTML=`<div class="now">${icon(c.weather_code)}<b>${deg(c.temperature_2m)}</b><span>${sky(c.weather_code)}, відчувається як ${deg(c.apparent_temperature)}, вітер ${Math.round(c.wind_speed_10m)} м/с</span></div><div class="days">`+d.time.map((t,i)=>`<div class="wd"><span>${new Date(t+'T12:00').toLocaleDateString('uk-UA',{weekday:'short',day:'numeric'})}</span>${icon(d.weather_code[i])}<b>${deg(d.temperature_2m_max[i])}</b><span>${deg(d.temperature_2m_min[i])}</span></div>`).join('')+'</div>';
+  }catch(e){$('weather').textContent='Прогноз зараз недоступний. У цьому перегляді він не завантажується.'}
+}
+weather();setInterval(weather,18e5);
+async function load(){try{const res=await fetch('data.json?'+Date.now());if(!res.ok)throw 0;data=await res.json();render()}catch(e){$('left').textContent='Не вдалося завантажити повідомлення'}}
+load();setInterval(load,60000);
+fetch('addresses.json').then(r=>r.json()).then(a=>{addr=a;find()}).catch(()=>$('hits').textContent='Не вдалося завантажити адреси');
+function stale(){
+  const old=data.checked&&Date.now()-new Date(data.checked)>36e5,off=!navigator.onLine;
+  $('stale').hidden=!(old||off);
+  if(!old&&!off)return;
+  const at=data.checked?' Востаннє перевірено '+new Date(data.checked).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'.':'';
+  $('stale').textContent=(off?'Немає інтернету.':'Дані могли застаріти.')+at;
+}
+addEventListener('online',load);addEventListener('offline',stale);
+$('share').onclick=async()=>{
+  const st=state(q,clock()),url=location.protocol.startsWith('http')?location.origin+location.pathname+'?q='+q:'';
+  const text=`Черга ${q}: ${st.title.toLowerCase()}. ${st.text}`,all=url?text+'\n'+url:text,b=$('share');
+  try{
+    if(navigator.share){await navigator.share(url?{text,url}:{text});return}
+    await navigator.clipboard.writeText(all);b.lastChild.textContent='Скопійовано';
+    setTimeout(()=>b.lastChild.textContent='Поділитися',2000);
+  }catch(e){if(e.name!=='AbortError')prompt('Скопіюйте текст',all)}
+};
+const plain=t=>t.toLowerCase().replace(/(^|\s)(вулиця|вул|проспект|просп|провулок|пров|площа|шосе)(?=[\s.]|$)\.?/g,' ').replace(/\s+/g,' ').trim();
+function showHouse(h){
+  $('karta').scrollIntoView({behavior:'smooth'});
+  map.setView(h.layer.getBounds().getCenter(),18,{animate:false});
+  h.layer.openPopup();
+}
+function find(){
+  const typed=$('street').value.trim().toLowerCase(),box=$('hits');box.textContent='';
+  const parts=typed.match(/^(.*?)[\s,]+(\d+[а-яіїєґ]?)$/),v=plain(parts?parts[1]:typed);
+  if(v.length<3)return;
+  const all=addr.filter(a=>a[1].toLowerCase().includes(v));
+  const found=parts?houses.filter(h=>{const i=h.name.lastIndexOf(', ');return i>0&&h.name.slice(i+2).toLowerCase()===parts[2]&&plain(h.name.slice(0,i)).includes(v)}).slice(0,5):[];
+  for(const h of found){
+    const d=document.createElement('div');d.className='hit';
+    const x=document.createElement('div');x.textContent=h.name+(h.subs.length?' · черга '+h.subs.join(', '):' · черга невідома');
+    const b=document.createElement('button');b.textContent='На карті';b.onclick=()=>showHouse(h);
+    d.append(x,b);box.append(d);
+  }
+  if(parts&&!found.length)box.append(houses.length?'Такого будинку на карті немає. Нижче вулиця з графіка.':'Будинки на карті ще не завантажились.');
+  if(!all.length){if(!found.length)box.append(' Вулицю в графіку не знайдено.');return}
+  for(const [sub,text] of all.slice(0,25)){
+    const d=document.createElement('div');d.className='hit';
+    const x=document.createElement('div');x.textContent=text;
+    const b=document.createElement('button');b.textContent='Черга '+sub;
+    b.onclick=()=>{pick(+sub[0]);$('status').scrollIntoView({behavior:'smooth',block:'center'})};
+    d.append(x,b);box.append(d);
+  }
+  if(all.length>25)box.append(`Показано 25 з ${all.length}, уточніть назву`);
+}
+$('street').oninput=find;
+// на сайті: зберігаємо файли, щоб відкривався без інтернету
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
