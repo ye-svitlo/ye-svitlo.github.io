@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 CHANNEL = "yaroslavshanko"
 
 # тільки повідомлення про світло; ті самі правила на сайті
-POWER = re.compile(r"(відключенн|вимкненн)[а-яіїєґ]* (електро|світла)|графік[а-яіїєґ]* [а-яіїєґ ]{0,20}(відключен|вимкнен)|(без|немає|нема|зникло|дали|повернули|увімкнули|вимкнули) (світла|світло|електро)|світл[ао] (немає|нема|зникло|дали|вимкнули|увімкнули|повернули)|знеструмл|(відновил|відновлен)[а-яіїєґ]* (електро|світло)|(електро|світло)постачанн[а-яіїєґ]* (відновлен|припинен|відсутн)|аварійн[а-яіїєґ]* відключен|обленерго")
+POWER = re.compile(r"(відключенн|вимкненн)[а-яіїєґ]* (електро|світла)|графік[а-яіїєґ]* [а-яіїєґ ]{0,20}(відключен|вимкнен)|(без|немає|нема|зникло|дали|повернули|увімкнули|вимкнули) (світла|світло|електро)|світл[ао] (немає|нема|зникло|дали|вимкнули|увімкнули|повернули)|знеструмл|(відновил|відновлен)[а-яіїєґ]* (електро|світло)|(електро|світло)постачанн[а-яіїєґ]* (відновлен|припинен|відсутн)|аварійн[а-яіїєґ]* відключен|(перебо[а-яіїєґ]*|перевантаж[а-яіїєґ]*|перенавантаж[а-яіїєґ]*)[^.!?\n]{0,60}(світл(а|о|ом|і)(?![а-яіїєґ])|електр(?!отранспорт|ичк)|знеструм)|(світл(а|о|ом|і)(?![а-яіїєґ])|електр(?!отранспорт|ичк)|знеструм)[^.!?\n]{0,60}(перебо[а-яіїєґ]*|перевантаж[а-яіїєґ]*|перенавантаж[а-яіїєґ]*)|(вимикають|вимикається|пропадає|зникає) (світло|електрику)|обленерго")
 OTHER = re.compile(r"тролейбус|електротранспорт|трамва|прям[а-яіїєґ]* (етер|ефір)|телеканал|суспільн|інтерв|підсумк|пункт[а-яіїєґ]* незламност")
 
 
@@ -16,9 +16,17 @@ def clean(fragment):
 
 def parse_outage(text, posted):
     day = re.search(r"(?:сьогодні|завтра),?\s*(\d{1,2})\.(\d{2})", text, re.I)
-    span = re.search(r"з\s*(\d{1,2}):00\s*до\s*(\d{1,2}):00", text)
-    queues = sorted({int(n) for n in re.findall(r"черг[аиу]\s+([1-6])\b", text)})
+    span = re.search(r"з\s*(\d{1,2}):(\d{2})\s*до\s*(\d{1,2}):(\d{2})", text)
+    named = {int(n) for n in re.findall(r"черг[аиу]\s+([1-6])(?!\d|\.\d)", text)}
+    listed = {}
+    for n, k in re.findall(r"(?<![\d.])([1-6])\.([1-3])(?!\d|\.\d)", text):
+        listed.setdefault(int(n), set()).add(f"{n}.{k}")
+    queues = sorted(named | set(listed))
     if not (span and queues and re.search(r"відключен", text)):
+        return None
+    start = int(span[1]) * 60 + int(span[2])
+    end = int(span[3]) * 60 + int(span[4]) or 1440
+    if not (0 <= start < end <= 1440 and int(span[2]) < 60 and int(span[4]) < 60):
         return None
     local = posted.astimezone(ZoneInfo("Europe/Kyiv"))
     if day:
@@ -28,13 +36,13 @@ def parse_outage(text, posted):
         if local.month == 1 and m == 12: year -= 1
     else:
         # дати в тексті немає: беремо день публікації, а якщо ці години вже минули, то наступний
-        ahead = re.search(r"завтра", text, re.I) or (int(span[2]) or 24) <= local.hour
+        ahead = re.search(r"завтра", text, re.I) or end <= local.hour * 60
         when = local + timedelta(days=1 if ahead else 0)
         d, m, year = when.day, when.month, when.year
-    start, end = int(span[1]), int(span[2]) or 24
-    if not 0 <= start < end <= 24:
-        return None
-    return {"date": f"{year}-{m:02}-{d:02}", "from": start, "to": end, "queues": queues}
+    # черга, з якої названо не всі три підчерги, вимикається частково
+    parts = {str(n): sorted(v) for n, v in listed.items() if len(v) < 3}
+    return {"date": f"{year}-{m:02}-{d:02}", "from": start // 60, "to": (end + 59) // 60,
+            "start": start, "end": end, "queues": queues, "parts": parts}
 
 def parse_page(page):
     posts = []

@@ -290,21 +290,31 @@ const isOff=(queue,slot)=>slot%3===(queue-1)%3;
 let data={posts:[]},addr=[];
 const dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv'}),hmFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const day=add=>dayFmt.format(Date.now()+add*864e5);
-const told=(queue,hour,date)=>data.posts.map(p=>p.outage).find(o=>o&&o.date===date&&o.queues.includes(queue)&&hour>=o.from&&hour<o.to);
+// час відключення в хвилинах; parts: черги, з яких вимикають лише названі підчерги
+const startOf=o=>o.start??o.from*60,endOf=o=>o.end??o.to*60,hm=x=>`${pad(Math.floor(x/60)%24)}:${pad(x%60)}`;
+const within=(n,a,b,date)=>data.posts.map(p=>p.outage).filter(o=>o&&o.date===date&&o.queues.includes(n)&&startOf(o)<b&&endOf(o)>a);
+const told=(n,a,b,date,sub)=>within(n,a,b,date).find(o=>!o.parts?.[n]||(sub&&o.parts[n].includes(sub)));
+const partly=(n,a,b,date)=>!told(n,a,b,date)&&within(n,a,b,date).find(o=>o.parts?.[n]);
 const clock=()=>{const p=hmFmt.format(new Date()).split(':');return +p[0]*60+ +p[1]};
 for(let n=1;n<=6;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>pick(n);$('queues').append(b)}
 const cells=[];
 for(let s=0;s<8;s++){const c=document.createElement('i');c.style.animationDelay=s*.05+'s';$('bar').insertBefore(c,$('now'));cells.push(c);const h=document.createElement('span');h.textContent=pad(s*3);$('hours').append(h)}
 function pick(n){q=n;try{localStorage.setItem('queue',n)}catch(e){}render(true)}
 const left=x=>$('left').textContent=`Залишилось ${x>59?Math.floor(x/60)+' год ':''}${x%60} хв`;
-function state(n,m){
-  const slot=Math.floor(m/180),now=told(n,Math.floor(m/60),day(0));
-  if(now)return{kind:'off',title:'Зараз світла немає',text:`Увімкнуть о ${pad(now.to%24)}:00`,left:now.to*60-m};
+function state(n,m,sub){
+  const slot=Math.floor(m/180),today=day(0),now=told(n,m,m+1,today,sub);
+  if(now)return{kind:'off',title:'Зараз світла немає',text:`Увімкнуть о ${hm(endOf(now))}`,left:endOf(now)-m};
+  const other=within(n,m,m+1,today)[0];
+  if(other&&sub)return{kind:'on',title:'Зараз світло є',text:`Цю підчергу не вимикають, інші без світла до ${hm(endOf(other))}`,left:endOf(other)-m};
+  if(other)return{kind:'maybe',title:`Вимикають лише підчергу ${other.parts[n].join(', ')}`,text:`Якщо це ваша, світла немає до ${hm(endOf(other))}`,left:endOf(other)-m};
   if(isOff(n,slot))return{kind:'maybe',title:'Зараз можливе відключення',text:`За графіком до ${pad((slot+1)*3%24)}:00, повідомлень поки немає`};
+  const soon=told(n,m,(slot+1)*180,today,sub);
+  if(soon)return{kind:'on',title:'Зараз світло є',text:`Вимкнення о ${hm(startOf(soon))}`,left:startOf(soon)-m};
+  const slotOut=x=>told(n,x%8*180,x%8*180+180,day(x>7?1:0),sub);
   let next=slot+1;
-  while(!isOff(n,next%8)&&!told(n,next%8*3,day(next>7?1:0)))next++;
-  const sure=told(n,next%8*3,day(next>7?1:0)),at=pad(next*3%24)+':00';
-  return{kind:'on',title:'Зараз світло є',text:sure?`Вимкнення о ${at}`:`Можливо вимкнення о ${at}, повідомлень поки немає`,left:next*180-m};
+  while(!isOff(n,next%8)&&!slotOut(next))next++;
+  const sure=slotOut(next),at=sure?hm(startOf(sure)):pad(next*3%24)+':00';
+  return{kind:'on',title:'Зараз світло є',text:sure?`Вимкнення о ${at}`:`Можливо вимкнення о ${at}, повідомлень поки немає`,left:(sure?(next>7?1440:0)+startOf(sure):next*180)-m};
 }
 const rows=[1,2,3,4,5,6].map(n=>{const b=document.createElement('button');b.innerHTML=`<svg class="bulb" viewBox="0 0 48 64" aria-hidden="true"><use href="#bulb"/></svg><b>Черга ${n}</b><span><strong></strong><i></i></span>`;b.onclick=()=>pick(n);$('table').append(b);return b});
 function table(m){rows.forEach((b,i)=>{const st=state(i+1,m);if(!b.classList.contains(st.kind))b.className='row '+st.kind;b.setAttribute('aria-pressed',q===i+1);
@@ -315,10 +325,10 @@ let houses=[],map;
 // стан кожної черги рахуємо один раз, а не для кожного будинку
 function paint(list=houses){
   if(!list.length)return;
-  const m=clock(),now=[1,2,3,4,5,6].map(n=>state(n,m).kind),color={on:'#6f9bd1',maybe:'#c29a3a',off:'#0d0d0c'};
+  const m=clock(),color={on:'#6f9bd1',maybe:'#c29a3a',off:'#0d0d0c'},known={},kind=x=>known[x]??=state(+x[0],m,x).kind;
   for(const h of list){
     if(!h.subs.length)continue;
-    const first=now[h.subs[0][0]-1],c=h.subs.every(x=>now[x[0]-1]===first)?color[first]:'#8b6bb0';
+    const first=kind(h.subs[0]),c=h.subs.every(x=>kind(x)===first)?color[first]:'#8b6bb0';
     if(h.c!==c){h.c=c;h.layer.setStyle({color:c===color.off?'#8a877f':c,fillColor:c})}
   }
 }
@@ -337,7 +347,7 @@ async function addHouses(list){
   for(let i=0;i<list.length;i+=1500){
     const part=list.slice(i,i+1500).map(([name,subs,shape])=>{
       const layer=L.polygon(shape,{smoothFactor:2,weight:1,fillOpacity:.7,color:'#55524b',fillColor:'#3c3a35'}).addTo(map);
-      layer.bindPopup(()=>{const d=document.createElement('div');d.textContent=`${name||'Адреса не вказана'}. `+(subs.map(x=>`Черга ${x}: ${state(+x[0],clock()).title.toLowerCase()}`).join('; ')||'Черга невідома');return d});
+      layer.bindPopup(()=>{const d=document.createElement('div');d.textContent=`${name||'Адреса не вказана'}. `+(subs.map(x=>`Черга ${x}: ${state(+x[0],clock(),x).title.toLowerCase()}`).join('; ')||'Черга невідома');return d});
       return{name,subs,layer};
     });
     houses=houses.concat(part);paint(part);
@@ -411,7 +421,7 @@ function render(changed){
   stale();
   $('share').hidden=!q;$('print').hidden=!q;
   if(changed){const t=$('stext');t.classList.remove('swap');void t.offsetWidth;t.classList.add('swap')}
-  cells.forEach((c,s)=>{const sure=q&&told(q,s*3,shown);c.classList.toggle('no',!!sure);c.classList.toggle('maybe',!q||(!sure&&isOff(q,s)))});
+  cells.forEach((c,s)=>{const sure=q&&told(q,s*180,s*180+180,shown),some=q&&partly(q,s*180,s*180+180,shown);c.classList.toggle('no',!!sure);c.classList.toggle('maybe',!q||!!some||(!sure&&isOff(q,s)))});
   $('now').style.left=m/1440*100+'%';$('now').hidden=!!shift;
   document.querySelector('.demo').hidden=!!data.checked;
   const feed=$('feed');feed.textContent='';
@@ -428,24 +438,24 @@ function render(changed){
 }
 // тема повідомлень; однакові правила в update.py та в застосунку
 // показуємо тільки повідомлення про світло; ті самі правила в update.py
-const POWER=/(відключенн|вимкненн)[а-яіїєґ]* (електро|світла)|графік[а-яіїєґ]* [а-яіїєґ ]{0,20}(відключен|вимкнен)|(без|немає|нема|зникло|дали|повернули|увімкнули|вимкнули) (світла|світло|електро)|світл[ао] (немає|нема|зникло|дали|вимкнули|увімкнули|повернули)|знеструмл|знеструмлен|(відновил|відновлен)[а-яіїєґ]* (електро|світло)|(електро|світло)постачанн[а-яіїєґ]* (відновлен|припинен|відсутн)|аварійн[а-яіїєґ]* відключен|обленерго/;
+const POWER=/(відключенн|вимкненн)[а-яіїєґ]* (електро|світла)|графік[а-яіїєґ]* [а-яіїєґ ]{0,20}(відключен|вимкнен)|(без|немає|нема|зникло|дали|повернули|увімкнули|вимкнули) (світла|світло|електро)|світл[ао] (немає|нема|зникло|дали|вимкнули|увімкнули|повернули)|знеструмл|знеструмлен|(відновил|відновлен)[а-яіїєґ]* (електро|світло)|(електро|світло)постачанн[а-яіїєґ]* (відновлен|припинен|відсутн)|аварійн[а-яіїєґ]* відключен|(перебо[а-яіїєґ]*|перевантаж[а-яіїєґ]*|перенавантаж[а-яіїєґ]*)[^.!?\n]{0,60}(світл(а|о|ом|і)(?![а-яіїєґ])|електр(?!отранспорт|ичк)|знеструм)|(світл(а|о|ом|і)(?![а-яіїєґ])|електр(?!отранспорт|ичк)|знеструм)[^.!?\n]{0,60}(перебо[а-яіїєґ]*|перевантаж[а-яіїєґ]*|перенавантаж[а-яіїєґ]*)|(вимикають|вимикається|пропадає|зникає) (світло|електрику)|обленерго/;
 const OTHER=/тролейбус|електротранспорт|трамва|прям[а-яіїєґ]* (етер|ефір)|телеканал|суспільн|інтерв|підсумк|пункт[а-яіїєґ]* незламност/;
 const relevant=p=>!!p.outage||(POWER.test(low(p))&&!OTHER.test(low(p)));
-const DAMAGE=/аварі|пошкод|обрив|поломк|несправн|знеструм|блекаут|обстріл|удар|влучанн|без (світла|електро)/;
+const DAMAGE=/аварі|пошкод|обрив|поломк|несправн|знеструм|блекаут|обстріл|удар|влучанн|перебо|перевантаж|перенавантаж|без (світла|електро)/;
 const RESTORED=/(?<!не )(?<!частково )(відновили|відновлено|заживили|заживлено|повернули світло|світло повернули)/;
 const low=p=>p.text.toLowerCase();
 function fresh(p){
   if(!relevant(p))return false;
   const o=p.outage,m=clock();
-  if(o)return o.date>day(0)||(o.date===day(0)&&o.to*60>m);
-  return Date.now()-new Date(p.posted)<864e5;
+  if(o)return o.date>day(0)||(o.date===day(0)&&endOf(o)>m);
+  return Date.now()-new Date(p.posted)<216e5;
 }
-// табличка тримається 12 годин або до повідомлення, що все відновили
+// табличка тримається 6 годин або до повідомлення, що все відновили
 function accident(){
   let found=null;
   for(const p of data.posts){
     const t=low(p);
-    if(!relevant(p)||Date.now()-new Date(p.posted)>432e5)continue;
+    if(!relevant(p)||Date.now()-new Date(p.posted)>216e5)continue;
     if(RESTORED.test(t)&&!/частково/.test(t))found=null;else if(DAMAGE.test(t))found=p;
   }
   return found;
@@ -713,7 +723,16 @@ async function weather(){
   }catch(e){$('weather').textContent='Прогноз зараз недоступний. Спробуйте пізніше.'}
 }
 weather();setInterval(weather,18e5);
-async function load(){try{const res=await fetch('data.json?'+Date.now());if(!res.ok)throw 0;data=await res.json();render()}catch(e){$('left').textContent='Не вдалося завантажити повідомлення'}}
+// свіжі пости віддає воркер; data.json лишається запасним, бо GitHub оновлює його рідко
+const LIVE='https://svitlo-stats.dimasik25071993.workers.dev/data';
+const getJson=async url=>{const res=await fetch(url,{signal:AbortSignal.timeout?.(8000)});if(!res.ok)throw 0;return res.json()};
+async function load(){
+  const [file,live]=await Promise.all([getJson('data.json?'+Date.now()).catch(()=>null),getJson(LIVE).catch(()=>null)]);
+  if(!file&&!live){$('left').textContent='Не вдалося завантажити повідомлення';return}
+  const posts=new Map([...(file?.posts||[]),...(live?.posts||[])].map(p=>[p.url,p]));
+  data={...file,checked:live?.checked||file.checked,posts:[...posts.values()].sort((x,y)=>new Date(x.posted)-new Date(y.posted))};
+  render();
+}
 load();setInterval(load,60000);
 fetch('addresses.json').then(r=>r.json()).then(a=>{addr=a;find()}).catch(()=>$('hits').textContent='Не вдалося завантажити адреси');
 function stale(){
@@ -760,7 +779,7 @@ function parseAddr(){
       let current=null;
       for(const part of block.split(/,(?![^()]*\))/)){
         if(hasVillage(part))village=true;
-        const aliases=[...part.matchAll(/\(([^)\d]*)\)/g)].map(x=>x[1]),text=part.replace(/\([^)]*\)/g,' ').trim();
+        const aliases=[...part.matchAll(/\(([^)]*)\)/g)].map(x=>x[1]).filter(x=>!/частин|^[\d\/]+$/.test(x)),text=part.replace(/\([^)]*\)/g,' ').trim();
         const m=text.startsWith('корп')?null:text.match(/[А-ЯІЇЄҐа-яіїєґ’']{3}.*?\s\d+[А-Яа-я]?(?=\s*($|[:\/]|-\s*\d))/);
         let rest;
         if(m){
@@ -779,6 +798,10 @@ function parseAddr(){
   }
   return out;
 }
+// російське написання та дрібні розбіжності: «Перекопская», «Карбышева»
+const ruFold=w=>w.replace(/[ыиіїй]/g,'и').replace(/[эєё]/g,'е').replace(/ґ/g,'г').replace(/[ьъ']/g,'').replace(/(ая|яя)$/,'а').replace(/(ое|ее)$/,'е').replace(/(ии|ои)$/,'и');
+// «кв. 5», «буд. 30», «30-А»
+const tidy=t=>t.trim().replace(/[\s,]+(квартира|кв|підʼїзд|під'їзд|подъезд)\.?\s*\d+.*$/i,'').replace(/[\s,]+(будинок|буд|дом|д)\.?\s*(?=\d+\s?-?\s?[а-яіїєґa-z]?(\/\d+)?$)/i,' ').replace(/(\d)\s*[-–]\s*([а-яіїєґa-z])$/i,'$1$2').replace(/[.,;]+$/,'');
 let parsed;
 function queuesFor(street,house){
   parsed??=parseAddr();
@@ -786,6 +809,8 @@ function queuesFor(street,house){
   if(!key.length||n==null)return[];
   let same=parsed.filter(e=>e.id===key.join(' '));
   if(!same.length){const near=parsed.filter(e=>e.key.every(w=>key.includes(w))||key.every(w=>e.key.includes(w)));if(new Set(near.map(e=>e.id)).size===1)same=near}
+  if(!same.length){const id=[...key.map(ruFold)].sort().join(' ');same=parsed.filter(e=>e.key.map(ruFold).sort().join(' ')===id)}
+  if(!same.length){const f=key.map(ruFold),near=parsed.filter(e=>{const k=e.key.map(ruFold);return k.every(w=>f.includes(w))||f.every(w=>k.includes(w))});if(new Set(near.map(e=>e.key.map(ruFold).sort().join(' '))).size===1)same=near}
   // спочатку шукаємо саме такий номер, і лише потім у проміжках
   let hit=same.filter(e=>e.exact.includes(exact(house)));
   if(!hit.length)hit=same.filter(e=>e.ranges.some(([a,b])=>a<=n&&n<=b));
@@ -797,7 +822,7 @@ function showHouse(h){
   h.layer.openPopup();
 }
 function find(){
-  const typed=$('street').value.trim(),box=$('hits');box.textContent='';
+  const typed=tidy($('street').value),box=$('hits');box.textContent='';
   const parts=typed.match(/^(.*?)[\s,]+(\d+\s?[а-яіїєґa-z]?(\/\d+)?)$/i),street=(parts?parts[1]:typed).trim();
   const words=tokens(street);
   if(!words.join('').length||street.length<3)return;
