@@ -319,7 +319,7 @@ function state(n,m,sub){
 const rows=[1,2,3,4,5,6].map(n=>{const b=document.createElement('button');b.innerHTML=`<svg class="bulb" viewBox="0 0 48 64" aria-hidden="true"><use href="#bulb"/></svg><b>Черга ${n}</b><span><strong></strong><i></i></span>`;b.onclick=()=>pick(n);$('table').append(b);return b});
 function table(m){rows.forEach((b,i)=>{const st=state(i+1,m);if(!b.classList.contains(st.kind))b.className='row '+st.kind;b.setAttribute('aria-pressed',q===i+1);
   b.querySelector('strong').textContent={on:'Є світло',off:'Немає',maybe:'Під питанням'}[st.kind];
-  b.querySelector('i').textContent=(st.kind==='off'?'з ':'до ')+(st.text.match(/\d\d:\d\d/)||[''])[0];
+  b.querySelector('i').textContent='до '+(st.text.match(/\d\d:\d\d/)||[''])[0];
   b.title=st.text})}
 let houses=[],map;
 // стан кожної черги рахуємо один раз, а не для кожного будинку
