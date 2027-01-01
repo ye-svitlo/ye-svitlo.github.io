@@ -63,6 +63,7 @@ header .demo{margin-right:48px}#ny{display:none;text-align:center;padding-top:8p
 @media (prefers-reduced-motion:reduce){.newyear #snow{display:none}}</style>
 <canvas id="snow" aria-hidden="true"></canvas>
 <header><button id="themebtn" aria-label="Темна або світла тема" title="Темна або світла тема"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></svg></button><button id="flake" aria-label="Новорічна тема" title="Новорічна тема"><svg width="22" height="22" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path id="arm" d="M0 0V-10M0-6l-3-3M0-6l3-3"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg></button><span class="demo">Чернетка: повідомлення додані вручну</span><h1><img id="gerb" src="gerb.svg" alt="Герб Херсона" width="42" height="50">Є світло?</h1><p>Херсон. За графіком і повідомленнями МВА, аварії тут не враховані.</p><div id="time"></div><button class="act" id="getapp">⤓ Завантажити додаток</button> <button class="act" id="bigfont" aria-pressed="false"><b aria-hidden="true">А+</b> Великий шрифт</button> <button class="act" id="simple" aria-pressed="false">Простий режим</button></header>
+<dialog id="sh" aria-labelledby="shh"><h2 id="shh">Поділитися</h2><a class="act" id="shtg" target="_blank" rel="noopener"><svg class="br" viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a><a class="act" id="shvb"><svg class="br" viewBox="0 0 24 24" aria-hidden="true"><path fill="#7360F2" d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z"/></svg>Viber</a><a class="act" id="shwa" target="_blank" rel="noopener"><svg class="br" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a><button class="act" id="shcopy"><svg class="br ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Скопіювати текст</span></button><button class="act" id="shmore"><svg class="br ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Інші застосунки</button><button class="act" id="shclose"><svg class="br ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Закрити</button></dialog>
 <dialog id="dl" aria-labelledby="dlh"><button id="dlclose" aria-label="Закрити">✕</button><h2 id="dlh">Який у вас пристрій?</h2>
 <div id="dlpick"><button data-d="android">Android</button><button data-d="iphone">iPhone / iPad</button><button data-d="pc">Комп'ютер</button></div>
 <div id="dlbody"></div></dialog>
@@ -184,7 +185,7 @@ g.onerror=step;if(g.complete&&!g.naturalWidth)step()}
 .status.on{background:linear-gradient(135deg,#ffd45c26,var(--card) 62%);border-color:#d69a1666}
 .status.off{background:var(--soft);border-color:var(--mute)}
 .status.maybe{background:linear-gradient(135deg,#c29a3a1c,var(--card) 62%)}
-#share{margin:10px 0 0}
+
 .note{border:1px solid #c29a3a;background:#c29a3a1f;border-radius:14px;padding:14px 16px;font-weight:600}
 .note[hidden]{display:none}.note .ic{width:1.6em;height:1.6em}
 .week{display:grid;grid-template-columns:5.5em 1fr 4em;gap:10px;align-items:center;padding:6px 0;font-variant-numeric:tabular-nums}
@@ -198,7 +199,7 @@ nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav a{font-size:12px}
 <style>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 summary::-webkit-details-marker{display:none}summary h2{margin:0}summary::after{content:"+";font-size:26px;color:var(--accent);line-height:1}
 details[open] summary::after{content:"−"}details[open] summary{margin-bottom:14px}
-header .act{margin:12px 6px 0 0}
+header .act{margin:12px 6px 0 0}header #getapp{display:block;width:100%;max-width:360px;margin:14px 0 0;padding:15px 18px;font-size:18px;border:0;border-radius:12px;background:#85aad4;color:#14233a;box-shadow:0 3px 12px #85aad455}.simple header #getapp{margin-left:auto;margin-right:auto}
 .simple main>:not(header):not(#alarm):not(#alarmtel):not(#stale):not(#mine):not(#status):not(#charge):not(footer):not(style):not(script),.simple header p,.simple .demo,.simple #snow{display:none!important}
 .simple .status{flex-direction:column;text-align:center;padding:32px 20px}.simple .status .bulb{width:120px;height:160px}.simple .big{font-size:34px}.simple .sub{font-size:18px}
 #sheet{display:none}
@@ -216,7 +217,7 @@ header .act{margin:12px 6px 0 0}
 #dl{margin:auto;width:min(440px,calc(100% - 32px));max-height:85vh;border:0;border-radius:16px;padding:20px;background:var(--bg);color:inherit}#dl::backdrop{background:#0009}
 #dl h2{margin:0 36px 12px 0}#dlclose{position:absolute;top:10px;right:10px;background:none;border:0;color:inherit;font-size:20px;cursor:pointer;padding:6px}
 #dlpick{display:grid;gap:8px}#dlpick button{font:inherit;font-weight:600;padding:14px;border-radius:12px;border:2px solid #8886;background:none;color:inherit;cursor:pointer}#dlpick button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}</style>
-<style>.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.actions .act{margin:0;padding:10px 14px}.simple .actions{justify-content:center}
+<style>.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.actions .act{margin:0;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 150px}#sh{margin:auto;width:min(320px,90vw);box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text);padding:18px}#sh::backdrop{background:#0008}#sh h2{margin:0 0 12px;font-size:18px}#sh .br{width:26px;height:26px;flex:none}#sh .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#sh .act{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:0 0 8px;padding:13px;text-align:left;text-decoration:none;font-size:16px}#sh .act[hidden]{display:none}.simple .actions{justify-content:center}
 .act{transition:transform .12s,background .2s}.act:active,nav a:active,.tel:active,.queues button:active{transform:scale(.95)}
 summary{min-height:44px;margin:0;padding:6px 8px;border-radius:12px;transition:background .2s,transform .12s;-webkit-tap-highlight-color:transparent;user-select:none}
 summary:hover{background:var(--tint)}summary:active{transform:scale(.98)}summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}details{overflow:hidden}
@@ -723,15 +724,26 @@ function stale(){
   $('stale').textContent=(off?'Немає інтернету.':'Дані могли застаріти.')+at;
 }
 addEventListener('online',load);addEventListener('offline',stale);
-$('share').onclick=async()=>{
-  const st=state(q,clock()),url=location.protocol.startsWith('http')?location.origin+location.pathname+'?q='+q:'';
-  const text=`Черга ${q}: ${st.title.toLowerCase()}. ${st.text}`,all=url?text+'\n'+url:text,b=$('share');
-  try{
-    if(navigator.share){await navigator.share(url?{text,url}:{text});return}
-    await navigator.clipboard.writeText(all);b.lastChild.textContent='Скопійовано';
-    setTimeout(()=>b.lastChild.textContent='Поділитися',2000);
-  }catch(e){if(e.name!=='AbortError')prompt('Скопіюйте текст',all)}
+// власне меню: системне вікно «Поділитися» на комп’ютері не має месенджерів і може зависати
+let shared={text:'',url:''};
+$('share').onclick=()=>{
+  const st=state(q,clock()),url=(location.protocol.startsWith('http')?location.origin+location.pathname:'https://ye-svitlo.github.io/')+'?q='+q;
+  shared={text:`Черга ${q}: ${st.title.toLowerCase()}. ${st.text}`,url};
+  const all=encodeURIComponent(shared.text+'\n'+url);
+  $('shtg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(shared.text);
+  $('shvb').href='viber://forward?text='+all;
+  $('shwa').href='https://wa.me/?text='+all;
+  $('shcopy').lastChild.textContent='Скопіювати текст';
+  $('shmore').hidden=!(navigator.share&&matchMedia('(pointer:coarse)').matches);
+  $('sh').showModal();
 };
+$('shclose').onclick=()=>$('sh').close();
+$('sh').addEventListener('click',e=>{if(e.target===$('sh')||e.target.closest('a'))setTimeout(()=>$('sh').close())});
+$('shcopy').onclick=async()=>{
+  const all=shared.text+'\n'+shared.url;
+  try{await navigator.clipboard.writeText(all);$('shcopy').lastChild.textContent='Скопійовано'}catch(e){prompt('Скопіюйте текст',all)}
+};
+$('shmore').onclick=()=>{$('sh').close();navigator.share(shared).catch(()=>{})};
 const tokens=n=>[...new Set((n.replace(/(?<=[а-яіїєґ])[А-ЯІЇЄҐ]{1,2}(?![а-яіїєґ])/g,' ').replace(/(?<=[а-яіїєґ])(?=[А-ЯІЇЄҐ])/g,' ').replace(/(?<![\p{L}\d])(вулиця|вул|проспект|просп|провулок|пров|проїзд|площа|пл|шосе|бульвар|узвіз|тупик|м|Херсон|с)(?![\p{L}\d])\.?/giu,' ').replace(/’/g,"'").replace(/(?<=\p{L})(?=\d)|(?<=\d)(?=\p{L}{2})/gu,' ').toLowerCase().match(/[\p{L}\d']+/gu)||[]).filter(w=>w.length>1||/^\d$/.test(w)))].sort();
 const num=t=>{const x=t.match(/^\s*(\d+)/);return x?+x[1]:null};
 const exact=t=>t.toLowerCase().replace(/[\s.]/g,'').replace(/a/g,'а').replace(/b/g,'в');
